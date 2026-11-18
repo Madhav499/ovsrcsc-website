@@ -2416,13 +2416,18 @@
   }
 
   /* Index: a light table of film strips ------------------------------- */
+  /* The index heading sits in normal flow below the fixed site header, so when
+     its controls wrap (narrow phones) the row grows downward instead of
+     sliding underneath the header. */
   [data-site='meridian'] .mx-film-index-head {
     position: relative;
-    height: calc(var(--mx-header-h) + 5.5rem);
+    padding: calc(var(--mx-header-h) + 1.25rem) 0 1.25rem;
   }
 
   [data-site='meridian'] .mx-film-index-head .mx-film-hud-top {
-    inset: auto var(--mx-gutter) 1.25rem var(--mx-gutter);
+    position: relative;
+    inset: auto;
+    padding-inline: var(--mx-gutter);
   }
 
   [data-site='meridian'] .mx-film-table {
