@@ -236,7 +236,7 @@ export function FilmArchive({ photos, albums, initialAlbum, initialView, initial
   const scrambled = useScramble(caption);
   const meta = photo ? [photo.albumTitle, photo.date ? formatDate(new Date(photo.date), locale) : null].filter(Boolean).join(' · ') : '';
   const frameLabel = (index: number, item: ArchivePhoto) =>
-    `${labels.open} ${index + 1} ${labels.of} ${filtered.length}: ${item.caption || item.alt}`;
+    `${labels.open} ${index + 1} ${labels.of} ${filtered.length}: ${[item.caption, item.alt].filter((text, i, all) => text && all.indexOf(text) === i).join(' — ')}`;
 
   const hud = (
     <>

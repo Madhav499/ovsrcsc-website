@@ -21,7 +21,6 @@ export function Logo({ href, name, familiarName, alt, homeLabel, size = 'sm', cl
   return (
     <Link
       href={href}
-      aria-label={homeLabel}
       className={cn('group flex min-w-0 items-center gap-3', className)}
     >
       <Image
@@ -46,6 +45,8 @@ export function Logo({ href, name, familiarName, alt, homeLabel, size = 'sm', cl
         </span>
         <span className="truncate text-[0.72rem] font-medium text-(--mx-fg-3) min-[380px]:text-[0.78rem]">{familiarName}</span>
       </span>
+      {/* The accessible name starts with the visible text (WCAG 2.5.3), then says where the link goes. */}
+      <span className="sr-only"> — {homeLabel}</span>
     </Link>
   );
 }

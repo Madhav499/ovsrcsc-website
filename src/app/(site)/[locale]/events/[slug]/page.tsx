@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, CalendarDays, Clock, MapPin, Users } from 'lucide-react';
-import { getDictionary, isLocale } from '@/i18n';
+import { getDictionary, isLocale, type Dictionary } from '@/i18n';
+import { isImageKey, mediaUrl } from '@/lib/media';
+import { isEventCategory } from '@/lib/event-categories';
 import type { LocaleCode } from '@/lib/constants';
 import { formatDate, formatDateTime, formatEventRange } from '@/lib/dates';
 import { excerptFromHtml } from '@/lib/sanitize';
@@ -36,7 +38,7 @@ export async function generateMetadata({ params }: EventDetailProps): Promise<Me
       title: event.title,
       description,
       url: `${origin}/${rawLocale}/events/${slug}`,
-      images: event.coverKey ? [`${origin}/media/${event.coverKey}`] : undefined,
+      images: event.imageKey ? [`${origin}${mediaUrl(event.imageKey)}`] : undefined,
     },
   };
 }
@@ -66,7 +68,7 @@ export default async function EventDetailPage({ params }: EventDetailProps) {
     endDate: event.endAt?.toISOString(),
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     eventStatus: 'https://schema.org/EventScheduled',
-    image: event.coverKey ? `${origin}/media/${event.coverKey}` : undefined,
+    image: event.imageKey ? `${origin}${mediaUrl(event.imageKey)}` : undefined,
     location: {
       '@type': 'Place',
       name: event.location || dict['site.name'],
@@ -83,7 +85,7 @@ export default async function EventDetailPage({ params }: EventDetailProps) {
         homeLabel={dict['page.breadcrumbHome']}
         breadcrumbLabel={dict['nav.breadcrumb']}
         crumbs={[{ label: dict['events.title'], href: `${p}/events` }, { label: event.title }]}
-        eyebrow={event.sectionName}
+        eyebrow={event.category && isEventCategory(event.category) ? dict[`event.category.${event.category}` as keyof Dictionary] : event.sectionName}
         title={event.title}
         motif="rings"
         meta={
@@ -100,9 +102,9 @@ export default async function EventDetailPage({ params }: EventDetailProps) {
           </div>
         }
         aside={
-          event.coverKey ? (
+          event.imageKey && isImageKey(event.imageKey) ? (
             <figure className="mx-plate relative aspect-[4/3] w-full">
-              <CmsImage storageKey={event.coverKey} alt={event.title} sizes="(max-width: 1024px) 100vw, 40vw" priority />
+              <CmsImage storageKey={event.imageKey} alt={event.title} sizes="(max-width: 1024px) 100vw, 40vw" priority />
               <span aria-hidden="true" className="mx-ticks" />
             </figure>
           ) : undefined
@@ -115,6 +117,25 @@ export default async function EventDetailPage({ params }: EventDetailProps) {
             <article className="min-w-0">
               {event.isFallback ? <FallbackNotice className="mb-10">{dict['page.notTranslated']}</FallbackNotice> : null}
               <div className="mx-prose" dangerouslySetInnerHTML={{ __html: event.description }} />
+              {event.album && event.album.photos.length ? (
+                <section aria-labelledby="event-photos" className="mt-14 border-t border-(--mx-line) pt-10">
+                  <div className="flex flex-wrap items-end justify-between gap-4">
+                    <h2 id="event-photos" className="mx-h3">{dict['showcase.photos'].replace('{count}', formatNumber(event.album.photoCount, locale))}</h2>
+                    <Link href={`${p}/gallery/${event.album.slug}`} className="mx-link">
+                      {dict['showcase.viewPhotos']}
+                    </Link>
+                  </div>
+                  <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    {event.album.photos.map((photo) => (
+                      <li key={photo.id} className="relative aspect-square overflow-hidden rounded-(--mx-radius-sm) bg-(--mx-stone)">
+                        <Link href={`${p}/gallery/${event.album!.slug}?view=index`} className="absolute inset-0">
+                          <CmsImage storageKey={photo.storageKey} alt={photo.alt} sizes="(min-width: 1024px) 14vw, (min-width: 640px) 24vw, 48vw" />
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
               <Link href={`${p}/events`} className="mx-btn mx-btn-ghost mt-14">
                 <ArrowLeft className="size-4" aria-hidden="true" />
                 {dict['events.title']}
@@ -139,40 +160,40 @@ export default async function EventDetailPage({ params }: EventDetailProps) {
                     </p>
                   </div>
                   <dl className="mt-6 grid gap-5 text-[0.9375rem]">
-                    <div className="flex gap-3">
-                      <CalendarDays className="mt-0.5 size-4 shrink-0 text-(--mx-accent)" aria-hidden="true" />
-                      <div>
-                        <dt className="mx-mono-label">{dict['events.start']}</dt>
+                    <div className="relative pl-7">
+                      <dt className="mx-mono-label">
+                        <CalendarDays className="absolute left-0 top-0.5 size-4 shrink-0 text-(--mx-accent)" aria-hidden="true" />
+                        {dict['events.start']}
+                      </dt>
                         <dd className="mt-1 font-semibold">{formatDateTime(event.startAt, locale)}</dd>
-                      </div>
                     </div>
                     {event.endAt ? (
-                      <div className="flex gap-3">
-                        <Clock className="mt-0.5 size-4 shrink-0 text-(--mx-accent)" aria-hidden="true" />
-                        <div>
-                          <dt className="mx-mono-label">{dict['events.end']}</dt>
+                      <div className="relative pl-7">
+                        <dt className="mx-mono-label">
+                          <Clock className="absolute left-0 top-0.5 size-4 shrink-0 text-(--mx-accent)" aria-hidden="true" />
+                          {dict['events.end']}
+                        </dt>
                           <dd className="mt-1 font-semibold">{formatDateTime(event.endAt, locale)}</dd>
-                        </div>
                       </div>
                     ) : null}
-                    <div className="flex gap-3">
-                      <MapPin className="mt-0.5 size-4 shrink-0 text-(--mx-accent)" aria-hidden="true" />
-                      <div>
-                        <dt className="mx-mono-label">{dict['common.location']}</dt>
+                    <div className="relative pl-7">
+                      <dt className="mx-mono-label">
+                        <MapPin className="absolute left-0 top-0.5 size-4 shrink-0 text-(--mx-accent)" aria-hidden="true" />
+                        {dict['common.location']}
+                      </dt>
                         <dd className="mt-1 font-semibold">{event.location || dict['events.locationTbd']}</dd>
-                      </div>
                     </div>
                     {event.capacity !== null ? (
-                      <div className="flex gap-3">
-                        <Users className="mt-0.5 size-4 shrink-0 text-(--mx-accent)" aria-hidden="true" />
-                        <div>
-                          <dt className="mx-mono-label">{dict['events.participants']}</dt>
+                      <div className="relative pl-7">
+                        <dt className="mx-mono-label">
+                          <Users className="absolute left-0 top-0.5 size-4 shrink-0 text-(--mx-accent)" aria-hidden="true" />
+                          {dict['events.participants']}
+                        </dt>
                           <dd className="mt-1 font-semibold">
                             {event.remainingSeats === 0
                               ? dict['mx.events.full']
                               : `${formatNumber(event.remainingSeats ?? 0, locale)} / ${formatNumber(event.capacity, locale)} ${dict['mx.events.seatsLeft']}`}
                           </dd>
-                        </div>
                       </div>
                     ) : null}
                   </dl>

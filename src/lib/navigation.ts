@@ -55,6 +55,7 @@ export function buildSiteNavigation(
         { label: t('mx.nav.labs'), href: `${prefix}/infrastructure`, description: t('mx.nav.d.labs') },
         { label: t('nav.projects'), href: `${prefix}/projects`, description: t('mx.nav.d.projects') },
         { label: t('nav.activities'), href: `${prefix}/activities`, description: t('mx.nav.d.activities') },
+        { label: t('nav.experiments'), href: `${prefix}/experiments`, description: t('mx.nav.d.experiments') },
         {
           label: t('mx.nav.astronomy'),
           href: `${prefix}/projects/big-bang-astronomy-club`,
@@ -62,6 +63,7 @@ export function buildSiteNavigation(
         },
       ],
     },
+    { label: t('nav.experiments'), href: `${prefix}/experiments` },
     {
       label: t('mx.nav.eventsGroup'),
       href: `${prefix}/events`,

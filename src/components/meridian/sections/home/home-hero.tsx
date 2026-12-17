@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Award } from 'lucide-react';
+import { ArrowRight, Award, FlaskConical } from 'lucide-react';
 import type { Dictionary } from '@/i18n';
 import type { LocaleCode } from '@/lib/constants';
 import { formatDate } from '@/lib/dates';
@@ -75,12 +75,16 @@ export function HomeHero({ locale, dict, nextEvent, latestNotice }: HomeHeroProp
               {dict['home.intro']}
             </p>
             <div className="mx-enter mt-10 flex flex-wrap gap-3" style={delay(540)}>
-              <Link href={`${p}/projects`} className="mx-btn mx-btn-primary">
-                {dict['home.ctaPrimary']}
+              <Link href={`${p}/visit`} className="mx-btn mx-btn-primary">
+                {dict['home.ctaSecondary']}
                 <ArrowRight className="mx-btn-icon" aria-hidden="true" />
               </Link>
-              <Link href={`${p}/visit`} className="mx-btn mx-btn-ghost">
-                {dict['home.ctaSecondary']}
+              <Link href={`${p}/experiments`} className="mx-btn mx-btn-ghost">
+                <FlaskConical className="size-4" aria-hidden="true" />
+                {dict['mx.home.ctaLab']}
+              </Link>
+              <Link href={`${p}/about`} className="inline-flex min-h-11 items-center gap-2 px-2 text-[0.9375rem] font-semibold text-(--mx-fg-2) underline decoration-(--mx-line-strong) underline-offset-4 hover:text-(--mx-fg)">
+                {dict['mx.home.ctaCentre']}
               </Link>
             </div>
             <p className="mx-enter mt-10 flex max-w-md items-start gap-3 text-[0.8125rem] leading-relaxed text-(--mx-fg-3)" style={delay(680)}>

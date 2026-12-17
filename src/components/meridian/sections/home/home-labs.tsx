@@ -20,7 +20,7 @@ export function HomeLabs({ locale, dict, index }: { locale: LocaleCode; dict: Di
     name: dict[`mx.story.labs.${key}`],
     question: dict[`mx.story.labs.${key}Q`],
     text: dict[`mx.story.labs.${key}Text`],
-    action: key === 'physics' ? { href: '#pendulum-lab', label: dict['mx.story.labs.try'] } : undefined,
+    action: key === 'physics' ? { href: `/${locale}/infrastructure#pendulum-lab`, label: dict['mx.story.labs.try'] } : undefined,
   }));
 
   return (

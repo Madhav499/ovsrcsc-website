@@ -50,7 +50,8 @@ export const FilmFrame = forwardRef<HTMLButtonElement, FilmFrameProps>(function 
         {state !== 'failed' ? (
           <Image
             src={mediaUrl(photo.storageKey)}
-            alt={photo.alt}
+            // The button's own label names the photograph (caption and description), so the image is not announced twice.
+            alt=""
             fill
             sizes={sizes}
             priority={priority}
@@ -59,7 +60,7 @@ export const FilmFrame = forwardRef<HTMLButtonElement, FilmFrameProps>(function 
             className="mx-film-img"
           />
         ) : (
-          <span className="mx-film-missing">{unavailable}</span>
+          <span aria-hidden="true" className="mx-film-missing">{unavailable}</span>
         )}
       </span>
       <span aria-hidden="true" className="mx-film-edge mx-film-edge-bottom">

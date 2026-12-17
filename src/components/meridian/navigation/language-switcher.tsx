@@ -39,7 +39,8 @@ export function LanguageSwitcher({
             hrefLang={LOCALE_LABELS[locale].htmlLang}
             lang={LOCALE_LABELS[locale].htmlLang}
             aria-current={active ? 'true' : undefined}
-            aria-label={LOCALE_LABELS[locale].native}
+            // The accessible name begins with the visible abbreviation (WCAG 2.5.3), e.g. "EN · English".
+            aria-label={display === 'full' ? undefined : `${SHORT_LABELS[locale]} · ${LOCALE_LABELS[locale].native}`}
             title={LOCALE_LABELS[locale].native}
             scroll={false}
           >

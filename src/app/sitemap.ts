@@ -8,10 +8,11 @@ import {
   getSitemapNotices,
   getSitemapPages,
 } from '@/server/public/queries';
+import { db } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
 
-const STATIC_PATHS = ['', '/events', '/notices', '/blog', '/gallery', '/downloads', '/visit', '/contact', '/enquiries'];
+const STATIC_PATHS = ['', '/events', '/notices', '/blog', '/gallery', '/experiments', '/downloads', '/visit', '/contact', '/enquiries'];
 
 function entry(
   origin: string,
@@ -30,12 +31,13 @@ function entry(
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const origin = siteOrigin();
-  const [pages, notices, events, posts, albums] = await Promise.all([
+  const [pages, notices, events, posts, albums, experiments] = await Promise.all([
     getSitemapPages(),
     getSitemapNotices(),
     getSitemapEvents(),
     getSitemapBlogPosts(),
     getSitemapAlbums(),
+    db.experiment.findMany({ where: { status: 'PUBLISHED' }, select: { slug: true, updatedAt: true } }),
   ]);
 
   return [
@@ -46,5 +48,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...events.flatMap((event) => entry(origin, `/events/${event.slug}`, event.updatedAt)),
     ...posts.flatMap((post) => entry(origin, `/blog/${post.slug}`, post.updatedAt)),
     ...albums.flatMap((album) => entry(origin, `/gallery/${album.slug}`, album.updatedAt)),
+    ...experiments.flatMap((experiment) => entry(origin, `/experiments/${experiment.slug}`, experiment.updatedAt)),
   ];
 }

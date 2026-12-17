@@ -6,6 +6,7 @@ import { formatEventRange } from '@/lib/dates';
 import { excerptFromHtml } from '@/lib/sanitize';
 import type { PublicEvent } from '@/server/public/queries';
 import { cn } from '@/lib/utils';
+import { isImageKey } from '@/lib/media';
 import { CmsImage } from '@/components/meridian/media/cms-image';
 import { DateBlock } from './date-block';
 
@@ -51,9 +52,9 @@ export function EventCard({
         )}
       >
         <div className="mx-plate mx-zoom relative aspect-[4/3] rounded-none md:aspect-auto md:min-h-[24rem]">
-          {event.coverKey ? (
+          {event.imageKey && isImageKey(event.imageKey) ? (
             <CmsImage
-              storageKey={event.coverKey}
+              storageKey={event.imageKey}
               alt=""
               sizes="(max-width: 768px) 100vw, 50vw"
             />
