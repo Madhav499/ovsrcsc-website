@@ -1,5 +1,19 @@
 # Next Session Handoff
 
+Updated: 2026-12-18 · Branch: `feature/institutional-platform` (from `main` @ `e55ff51`)
+
+## Latest work — institutional platform
+
+Editorial events showcase on the homepage, the Science Lab (`/[locale]/experiments`) with four
+interactive benches, event CMS fixes (saving was broken) and new fields, the Science Lab admin, an
+additive migration and a full QA pass. Read, in order: `INDEPENDENT_AUDIT_REPORT.md`,
+`CMS_AUDIT.md`, `REDESIGN_PLAN.md`, `RESPONSIVE_AUDIT.md`, `IMPLEMENTATION_ROADMAP.md`.
+Nothing has been pushed or deployed.
+
+---
+
+## Previous handoff (2026-11-17)
+
 Updated: 2026-11-17 · Branch: `redesign/heritage-journal` (from `main` @ `1219456`)
 
 ## State
