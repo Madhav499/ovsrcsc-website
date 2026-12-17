@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useActionState, useEffect, useMemo, useState } from 'react';
 import { Check, Loader2, Pencil, Plus, X, Inbox, Archive } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { mediaUrl } from '@/lib/media';
 import { RichTextEditor } from './rich-text-editor';
 import type { AdminActionState } from '@/lib/admin-payload';
 
@@ -14,7 +15,11 @@ export type FieldKind =
   | 'select'
   | 'checkbox'
   | 'datetime'
-  | 'richtext';
+  | 'richtext'
+  /** Thumbnail picker over `options` (value = media storage key). */
+  | 'image'
+  /** Checkbox list over `options`; the value is a string array. */
+  | 'multiselect';
 
 export interface CollectionField {
   kind: FieldKind;
@@ -309,6 +314,43 @@ export default function CollectionEditor({
         </select>
       );
     }
+    if (field.kind === 'image') {
+      return (
+        <ImagePicker
+          key={`f-${field.name}`}
+          id={`cf-main-${field.name}`}
+          value={(values[field.name] as string) ?? ''}
+          options={field.options ?? []}
+          onChange={(value) => setField(field.name, value)}
+        />
+      );
+    }
+    if (field.kind === 'multiselect') {
+      const selected = new Set(Array.isArray(values[field.name]) ? (values[field.name] as string[]) : []);
+      const options = field.options ?? [];
+      if (options.length === 0) return <p className="text-sm text-ink-muted">{field.placeholder ?? 'Nothing to choose yet.'}</p>;
+      return (
+        <fieldset id={`cf-main-${field.name}`} className="grid max-h-56 gap-1 overflow-y-auto rounded-xl border border-line p-2 sm:grid-cols-2">
+          <legend className="sr-only">{field.label}</legend>
+          {options.map((option) => (
+            <label key={option.value} className="flex min-h-10 items-center gap-2.5 rounded-lg px-2 text-sm text-ink-soft hover:bg-warm-ivory/60">
+              <input
+                type="checkbox"
+                className="size-4 rounded"
+                checked={selected.has(option.value)}
+                onChange={(event) => {
+                  const next = new Set(selected);
+                  if (event.target.checked) next.add(option.value);
+                  else next.delete(option.value);
+                  setField(field.name, [...next]);
+                }}
+              />
+              <span className="min-w-0 truncate">{option.label}</span>
+            </label>
+          ))}
+        </fieldset>
+      );
+    }
     if (field.kind === 'checkbox') {
       return (
         <label className="flex items-center gap-2.5 text-sm text-ink-soft">
@@ -333,7 +375,11 @@ export default function CollectionEditor({
         max={field.max}
         value={(values[field.name] as string | number | undefined) ?? ''}
         onChange={(event) =>
-          setField(field.name, field.kind === 'number' ? Number(event.target.value) : event.target.value)
+          setField(
+            field.name,
+            // An emptied number field stays empty (not 0), so optional numbers can be cleared.
+            field.kind === 'number' && event.target.value !== '' ? Number(event.target.value) : event.target.value,
+          )
         }
         placeholder={field.placeholder}
         className="admin-input"
@@ -383,16 +429,25 @@ export default function CollectionEditor({
               <div
                 key={field.name}
                 className={cn(
-                  field.kind === 'checkbox' || field.kind === 'richtext' || field.kind === 'textarea'
+                  field.kind === 'checkbox' ||
+                    field.kind === 'richtext' ||
+                    field.kind === 'textarea' ||
+                    field.kind === 'image' ||
+                    field.kind === 'multiselect'
                     ? 'sm:col-span-2'
                     : 'sm:col-span-1',
                 )}
               >
-                {field.kind !== 'checkbox' ? (
+                {field.kind !== 'checkbox' && field.kind !== 'multiselect' && field.kind !== 'image' ? (
                   <label htmlFor={`cf-main-${field.name}`} className="admin-label">
                     {field.label}
                     {field.required ? <span className="text-danger"> *</span> : null}
                   </label>
+                ) : field.kind !== 'checkbox' ? (
+                  <p className="admin-label">
+                    {field.label}
+                    {field.required ? <span className="text-danger"> *</span> : null}
+                  </p>
                 ) : null}
                 {renderField(field, 'main')}
                 {field.hint ? <p className="mt-1.5 text-xs text-ink-muted">{field.hint}</p> : null}
@@ -545,9 +600,80 @@ export default function CollectionEditor({
    );
 }
 
+/** Cover picker: a preview of the chosen image and a grid of library images to choose from. */
+function ImagePicker({
+  id,
+  value,
+  options,
+  onChange,
+}: {
+  id: string;
+  value: string;
+  options: Array<{ value: string; label: string }>;
+  onChange: (value: string) => void;
+}) {
+  const [open, setOpen] = useState(false);
+  const current = options.find((option) => option.value === value);
+  return (
+    <div id={id}>
+      <div className="flex flex-wrap items-center gap-3">
+        <div className="relative h-16 w-24 overflow-hidden rounded-lg border border-line bg-warm-ivory">
+          {value ? (
+            // eslint-disable-next-line @next/next/no-img-element -- admin preview of a media-library key
+            <img src={mediaUrl(value)} alt="" className="size-full object-cover" />
+          ) : (
+            <span className="grid size-full place-items-center text-[10px] font-bold uppercase tracking-wider text-ink-muted">None</span>
+          )}
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm text-ink">{current?.label ?? (value || 'No image chosen')}</p>
+          <div className="mt-1.5 flex flex-wrap gap-2">
+            <button type="button" onClick={() => setOpen((state) => !state)} className="admin-btn admin-btn-outline !py-1.5 !text-xs" aria-expanded={open}>
+              {open ? 'Close library' : 'Choose from library'}
+            </button>
+            {value ? (
+              <button type="button" onClick={() => onChange('')} className="admin-btn admin-btn-ghost !py-1.5 !text-xs">
+                Remove
+              </button>
+            ) : null}
+          </div>
+        </div>
+      </div>
+      {open ? (
+        options.length === 0 ? (
+          <p className="mt-3 text-sm text-ink-muted">The media library has no images yet. Upload photographs in Media library or Photo gallery.</p>
+        ) : (
+          <ul className="mt-3 grid max-h-72 grid-cols-3 gap-2 overflow-y-auto rounded-xl border border-line p-2 sm:grid-cols-5">
+            {options.map((option) => (
+              <li key={option.value}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    onChange(option.value);
+                    setOpen(false);
+                  }}
+                  aria-pressed={option.value === value}
+                  title={option.label}
+                  className={cn(
+                    'block w-full overflow-hidden rounded-lg border-2',
+                    option.value === value ? 'border-brass' : 'border-transparent hover:border-stone',
+                  )}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element -- admin thumbnail */}
+                  <img src={mediaUrl(option.value)} alt={option.label} className="aspect-[4/3] w-full object-cover" loading="lazy" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        )
+      ) : null}
+    </div>
+  );
+}
+
 /** Plain text of stored HTML, for a read-only preview (no markup is rendered). */
 function plainText(value: unknown): string {
-  return typeof value === 'string' ? value.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/s+/g, ' ').trim() : '';
+  return typeof value === 'string' ? value.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim() : '';
 }
 
 /**

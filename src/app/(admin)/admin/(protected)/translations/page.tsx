@@ -13,20 +13,22 @@ const TYPE_LABEL: Record<string, string> = {
   Event: 'Event',
   Announcement: 'Announcement',
   GalleryAlbum: 'Photo album',
+  Experiment: 'Experiment',
 };
 
 async function englishTitles() {
   const pick = <T extends { locale: string; title: string }>(rows: T[]) => repairText(rows.find((row) => row.locale === 'EN')?.title ?? '') || '(untitled)';
-  const [pages, posts, notices, events, announcements, albums] = await Promise.all([
+  const [pages, posts, notices, events, announcements, albums, experiments] = await Promise.all([
     db.page.findMany({ select: { id: true, translations: { select: { locale: true, title: true } } } }),
     db.blogPost.findMany({ select: { id: true, translations: { select: { locale: true, title: true } } } }),
     db.notice.findMany({ select: { id: true, translations: { select: { locale: true, title: true } } } }),
     db.event.findMany({ select: { id: true, translations: { select: { locale: true, title: true } } } }),
     db.announcement.findMany({ select: { id: true, translations: { select: { locale: true, title: true } } } }),
     db.galleryAlbum.findMany({ select: { id: true, translations: { select: { locale: true, title: true } } } }),
+    db.experiment.findMany({ select: { id: true, translations: { select: { locale: true, title: true } } } }),
   ]);
   const rows: Array<{ type: string; id: string; title: string }> = [];
-  for (const [type, list] of [['Page', pages], ['BlogPost', posts], ['Notice', notices], ['Event', events], ['Announcement', announcements], ['GalleryAlbum', albums]] as const) {
+  for (const [type, list] of [['Page', pages], ['BlogPost', posts], ['Notice', notices], ['Event', events], ['Announcement', announcements], ['GalleryAlbum', albums], ['Experiment', experiments]] as const) {
     for (const item of list) rows.push({ type, id: item.id, title: pick(item.translations) });
   }
   return rows;

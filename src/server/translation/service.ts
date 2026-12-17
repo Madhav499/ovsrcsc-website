@@ -5,6 +5,7 @@ import { db } from '@/lib/db';
 import { TranslationConfigError, TranslationProviderError, isTranslationConfigured, translateHtml, translationConfig } from './google';
 import { prepareSegment, restoreSegment } from './protect';
 import { repairText } from '@/lib/meridian/text';
+import { htmlToLines, linesToHtml } from './lines';
 
 /*
  * Automatic translation of CMS content. English is the only source of truth:
@@ -21,7 +22,7 @@ import { repairText } from '@/lib/meridian/text';
 export const TARGET_LOCALES = ['GU', 'HI'] as const satisfies readonly Locale[];
 const GOOGLE_CODE: Record<(typeof TARGET_LOCALES)[number], string> = { GU: 'gu', HI: 'hi' };
 
-export type TranslatableType = 'Page' | 'BlogPost' | 'Notice' | 'Event' | 'Announcement' | 'GalleryAlbum';
+export type TranslatableType = 'Page' | 'BlogPost' | 'Notice' | 'Event' | 'Announcement' | 'GalleryAlbum' | 'Experiment';
 type Kind = 'text' | 'html';
 type Fields = Record<string, string | null>;
 
@@ -43,6 +44,7 @@ const HTML_FIELDS = new Set(['bodyHtml', 'description']);
 function kindsFor(fields: Fields, overrides: Record<string, Kind> = {}): Record<string, Kind> {
   return Object.fromEntries(Object.keys(fields).map((key) => [key, overrides[key] ?? (HTML_FIELDS.has(key) ? 'html' : 'text')]));
 }
+
 
 async function loadSource(type: TranslatableType, id: string): Promise<Source | null> {
   switch (type) {
@@ -100,13 +102,13 @@ async function loadSource(type: TranslatableType, id: string): Promise<Source | 
       const event = await db.event.findUnique({ where: { id }, include: { translations: true } });
       const en = event?.translations.find((row) => row.locale === 'EN');
       if (!event || !en) return null;
-      const fields = { title: en.title, description: t(en.description), location: t(en.location) };
+      const fields = { title: en.title, summary: t(en.summary), description: t(en.description), location: t(en.location) };
       return {
         fields,
         kinds: kindsFor(fields),
         existing: Object.fromEntries(event.translations.filter((row) => row.locale !== 'EN').map((row) => [row.locale, row])),
         write: async (locale, out) => {
-          const data = { title: out.title ?? en.title, description: out.description ?? '', location: out.location };
+          const data = { title: out.title ?? en.title, summary: out.summary, description: out.description ?? '', location: out.location };
           await db.eventTranslation.upsert({ where: { eventId_locale: { eventId: id, locale } }, create: { eventId: id, locale, ...data }, update: data });
           return null;
         },
@@ -126,6 +128,49 @@ async function loadSource(type: TranslatableType, id: string): Promise<Source | 
           await db.announcementTranslation.upsert({
             where: { announcementId_locale: { announcementId: id, locale } },
             create: { announcementId: id, locale, ...data },
+            update: data,
+          });
+          return null;
+        },
+      };
+    }
+    case 'Experiment': {
+      const experiment = await db.experiment.findUnique({ where: { id }, include: { translations: true } });
+      const en = experiment?.translations.find((row) => row.locale === 'EN');
+      if (!experiment || !en) return null;
+      // List fields (one item per line) travel as <p> paragraphs so line breaks survive translation.
+      const fields: Fields = {
+        title: en.title,
+        summary: t(en.summary),
+        overview: t(en.overview),
+        principle: t(en.principle),
+        materials: linesToHtml(en.materials),
+        safety: t(en.safety),
+        procedure: linesToHtml(en.procedure),
+        observations: t(en.observations),
+        explanation: t(en.explanation),
+        conclusion: t(en.conclusion),
+      };
+      return {
+        fields,
+        kinds: kindsFor(fields, { materials: 'html', procedure: 'html' }),
+        existing: Object.fromEntries(experiment.translations.filter((row) => row.locale !== 'EN').map((row) => [row.locale, row])),
+        write: async (locale, out) => {
+          const data = {
+            title: out.title ?? en.title,
+            summary: out.summary ?? '',
+            overview: out.overview ?? '',
+            principle: out.principle,
+            materials: htmlToLines(out.materials),
+            safety: out.safety,
+            procedure: htmlToLines(out.procedure),
+            observations: out.observations,
+            explanation: out.explanation,
+            conclusion: out.conclusion,
+          };
+          await db.experimentTranslation.upsert({
+            where: { experimentId_locale: { experimentId: id, locale } },
+            create: { experimentId: id, locale, ...data },
             update: data,
           });
           return null;
@@ -281,13 +326,14 @@ export async function scheduleTranslation(type: TranslatableType, id: string): P
 
 /** Every translatable entity id, for the admin "translate everything" backfill. */
 export async function listTranslatableEntities(): Promise<Array<{ type: TranslatableType; id: string }>> {
-  const [pages, posts, notices, events, announcements, albums] = await Promise.all([
+  const [pages, posts, notices, events, announcements, albums, experiments] = await Promise.all([
     db.page.findMany({ select: { id: true } }),
     db.blogPost.findMany({ select: { id: true } }),
     db.notice.findMany({ select: { id: true } }),
     db.event.findMany({ select: { id: true } }),
     db.announcement.findMany({ select: { id: true } }),
     db.galleryAlbum.findMany({ select: { id: true } }),
+    db.experiment.findMany({ select: { id: true } }),
   ]);
   return [
     ...pages.map(({ id }) => ({ type: 'Page' as const, id })),
@@ -296,5 +342,6 @@ export async function listTranslatableEntities(): Promise<Array<{ type: Translat
     ...events.map(({ id }) => ({ type: 'Event' as const, id })),
     ...announcements.map(({ id }) => ({ type: 'Announcement' as const, id })),
     ...albums.map(({ id }) => ({ type: 'GalleryAlbum' as const, id })),
+    ...experiments.map(({ id }) => ({ type: 'Experiment' as const, id })),
   ];
 }

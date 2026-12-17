@@ -25,6 +25,7 @@ function buildNav(actor: Actor): AdminNavItem[] {
   }
   if (hasPermission(actor, 'enquiry.view')) items.push({ href: '/admin/enquiries', label: 'Enquiries', icon: 'enquiries' });
   if (hasPermission(actor, 'gallery.view')) items.push({ href: '/admin/gallery', label: 'Photo gallery', icon: 'gallery' });
+  if (hasPermission(actor, 'experiment.view')) items.push({ href: '/admin/experiments', label: 'Science Lab', icon: 'experiments' });
   if (hasPermission(actor, 'blog.view')) items.push({ href: '/admin/blog', label: 'Activity blog', icon: 'blog' });
   if (hasPermission(actor, 'resource.view')) items.push({ href: '/admin/resources', label: 'Downloads', icon: 'resources' });
   if (hasPermission(actor, 'media.view')) items.push({ href: '/admin/media', label: 'Media library', icon: 'media' });

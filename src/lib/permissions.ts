@@ -36,6 +36,9 @@ export const PERMISSIONS = [
   'enquiry.manage',
   'registration.view',
   'registration.manage',
+  'experiment.view',
+  'experiment.manage',
+  'experiment.publish',
 ] as const;
 
 export type Permission = (typeof PERMISSIONS)[number];
@@ -67,6 +70,9 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     'resource.manage',
     'enquiry.view',
     'registration.view',
+    'experiment.view',
+    'experiment.manage',
+    'experiment.publish',
   ],
   CONTENT_CONTRIBUTOR: [
     'dashboard.view',
@@ -81,6 +87,8 @@ export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
     'blog.manage',
     'resource.view',
     'resource.manage',
+    'experiment.view',
+    'experiment.manage',
   ],
   EVENTS_MANAGER: [
     'dashboard.view',
@@ -112,9 +120,9 @@ export const ROLE_DESCRIPTIONS: Record<Role, string> = {
   SUPER_ADMIN:
     'Full access to users, roles, sections, content, settings, announcements and audit logs.',
   SECTION_EDITOR:
-    'Manages content only in assigned sections. Publishing additionally requires publish rights for that section.',
+    'Manages content only in assigned sections. Publishing additionally requires publish rights for that section. Can publish Science Lab experiments.',
   CONTENT_CONTRIBUTOR:
-    'Creates and edits drafts in assigned sections. Cannot publish or change site-wide settings.',
+    'Creates and edits drafts in assigned sections, including Science Lab experiment drafts. Cannot publish or change site-wide settings.',
   EVENTS_MANAGER:
     'Manages assigned events, notices and scheduled announcements, including their publication and expiry dates.',
 };

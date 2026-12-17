@@ -17,7 +17,7 @@ import {
   ListChecks,
   Settings,
   Users,
-  UserRound, Languages } from 'lucide-react';
+  UserRound, Languages, FlaskConical } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 export type AdminNavIcon =
@@ -30,6 +30,7 @@ export type AdminNavIcon =
   | 'announcements'
   | 'enquiries'
   | 'gallery'
+  | 'experiments'
   | 'blog'
   | 'resources'
   | 'media'
@@ -48,6 +49,7 @@ const ICONS: Record<AdminNavIcon, LucideIcon> = {
   announcements: BellRing,
   enquiries: Inbox,
   gallery: Images,
+  experiments: FlaskConical,
   blog: BookOpenText,
   resources: Link2,
   media: FolderOpen,

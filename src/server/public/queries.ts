@@ -191,7 +191,38 @@ export interface PublicEvent {
   capacity: number | null;
   isFallback: boolean;
   sectionName: string;
+  /** Plain-text teaser: the editor's summary, or an excerpt of the description. */
+  summary: string;
+  category: string | null;
+  featured: boolean;
+  /** Published photo album of the event, if any. */
+  album: {
+    slug: string;
+    coverKey: string | null;
+    photoCount: number;
+    photos: Array<{ id: string; storageKey: string; alt: string }>;
+  } | null;
+  /** The event's own cover, else its album's cover, else the album's first photo. */
+  imageKey: string | null;
 }
+
+/** Relations loaded with every public event (one query, no per-event lookups). */
+const EVENT_INCLUDE = {
+  translations: true,
+  section: true,
+  album: {
+    select: {
+      slug: true,
+      status: true,
+      coverKey: true,
+      items: {
+        where: { media: { isPublic: true, archivedAt: null, kind: 'IMAGE' as const } },
+        select: { id: true, altText: true, media: { select: { storageKey: true, altText: true, title: true } } },
+        orderBy: { sortOrder: 'asc' as const },
+      },
+    },
+  },
+};
 
 function mapEvent(
   event: {
@@ -205,19 +236,46 @@ function mapEvent(
     registrationEnabled: boolean;
     registrationDeadline: Date | null;
     capacity: number | null;
+    category?: string | null;
+    featured?: boolean;
     translations: Array<{
       locale: 'EN' | 'GU' | 'HI';
       title: string;
+      summary?: string | null;
       description: string;
       location: string | null;
     }>;
     section: { nameEn: string; nameGu: string; nameHi: string };
+    album?: {
+      slug: string;
+      status: string;
+      coverKey: string | null;
+      items: Array<{ id: string; altText: string | null; media: { storageKey: string; altText: string; title: string } }>;
+    } | null;
   },
   locale: LocaleCode,
 ): PublicEvent | null {
   const translation = getPublishedTranslation(event.translations, locale);
   if (!translation) return null;
+  const album = event.album && event.album.status === 'PUBLISHED' ? event.album : null;
+  const albumCover = album ? (album.coverKey ?? album.items[0]?.media.storageKey ?? null) : null;
   return {
+    summary: translation.summary?.trim() || contentExcerpt(translation.description, 200),
+    category: event.category ?? null,
+    featured: event.featured ?? false,
+    album: album
+      ? {
+          slug: album.slug,
+          coverKey: albumCover,
+          photoCount: album.items.length,
+          photos: album.items.slice(0, 8).map((item) => ({
+            id: item.id,
+            storageKey: item.media.storageKey,
+            alt: item.altText || item.media.altText || item.media.title,
+          })),
+        }
+      : null,
+    imageKey: event.coverKey ?? albumCover,
     id: event.id,
     slug: event.slug,
     title: translation.title,
@@ -239,7 +297,7 @@ export async function getUpcomingEvents(locale: LocaleCode, limit = 6): Promise<
   const from = startOfInstitutionDay(new Date());
   const events = await db.event.findMany({
     where: { status: 'PUBLISHED', startAt: { gte: from } },
-    include: { translations: true, section: true },
+    include: EVENT_INCLUDE,
     orderBy: { startAt: 'asc' },
     take: limit,
   });
@@ -252,7 +310,7 @@ export async function getPastEvents(locale: LocaleCode, limit = 12): Promise<Pub
   const from = startOfInstitutionDay(new Date());
   const events = await db.event.findMany({
     where: { status: 'PUBLISHED', startAt: { lt: from } },
-    include: { translations: true, section: true },
+    include: EVENT_INCLUDE,
     orderBy: { startAt: 'desc' },
     take: limit,
   });
@@ -265,8 +323,7 @@ export async function getEventBySlug(slug: string, locale: LocaleCode) {
   const event = await db.event.findFirst({
     where: { slug, status: 'PUBLISHED' },
     include: {
-      translations: true,
-      section: true,
+      ...EVENT_INCLUDE,
       registrations: { select: { participants: true, status: true } },
     },
   });
@@ -287,6 +344,95 @@ export async function getEventBySlug(slug: string, locale: LocaleCode) {
       (!event.registrationDeadline || event.registrationDeadline.getTime() > Date.now()) &&
       (event.capacity === null || takenSeats < event.capacity),
   };
+}
+
+export interface ShowcaseAlbum {
+  kind: 'album';
+  id: string;
+  slug: string;
+  title: string;
+  summary: string;
+  date: Date | null;
+  imageKey: string | null;
+  photoCount: number;
+  isFallback: boolean;
+}
+
+export interface ActivityShowcase {
+  /** Lead story: the editor's featured event, else the latest event that has taken place. */
+  featured: PublicEvent | null;
+  /** Further recent events (newest first), then photo albums not linked to any event. */
+  recent: Array<({ kind: 'event' } & PublicEvent) | ShowcaseAlbum>;
+}
+
+/**
+ * Homepage "Latest events & activities". Everything comes from published CMS
+ * records: drafts and archived events never appear, and an event only counts
+ * as "recent" once it has started (upcoming ones are labelled as such by the
+ * caller and only lead when an editor features them or nothing has happened yet).
+ */
+export async function getActivityShowcase(locale: LocaleCode, size = 4): Promise<ActivityShowcase> {
+  const now = new Date();
+  const [featuredRow, pastRows, nextRow, albums] = await Promise.all([
+    db.event.findFirst({
+      where: { status: 'PUBLISHED', featured: true, translations: { some: {} } },
+      include: EVENT_INCLUDE,
+      orderBy: { startAt: 'desc' },
+    }),
+    db.event.findMany({
+      where: { status: 'PUBLISHED', startAt: { lte: now }, translations: { some: {} } },
+      include: EVENT_INCLUDE,
+      orderBy: { startAt: 'desc' },
+      take: size + 2,
+    }),
+    db.event.findFirst({
+      where: { status: 'PUBLISHED', startAt: { gt: now }, translations: { some: {} } },
+      include: EVENT_INCLUDE,
+      orderBy: { startAt: 'asc' },
+    }),
+    db.galleryAlbum.findMany({
+      where: { status: 'PUBLISHED', events: { none: { status: 'PUBLISHED' } }, translations: { some: {} } },
+      include: {
+        translations: true,
+        items: {
+          where: { media: { isPublic: true, archivedAt: null, kind: 'IMAGE' } },
+          select: { media: { select: { storageKey: true } } },
+          orderBy: { sortOrder: 'asc' },
+        },
+      },
+      orderBy: [{ eventDate: { sort: 'desc', nulls: 'last' } }, { createdAt: 'desc' }],
+      take: size,
+    }),
+  ]);
+
+  const past = pastRows.map((row) => mapEvent(row, locale)).filter((event): event is PublicEvent => event !== null);
+  const featured =
+    (featuredRow ? mapEvent(featuredRow, locale) : null) ??
+    past[0] ??
+    (nextRow ? mapEvent(nextRow, locale) : null);
+
+  const recent: ActivityShowcase['recent'] = past
+    .filter((event) => event.id !== featured?.id)
+    .slice(0, size)
+    .map((event) => ({ kind: 'event' as const, ...event }));
+
+  for (const album of albums) {
+    if (recent.length >= size) break;
+    const translation = getPublishedTranslation(album.translations, locale);
+    if (!translation) continue;
+    recent.push({
+      kind: 'album',
+      id: album.id,
+      slug: album.slug,
+      title: translation.title,
+      summary: translation.description ? contentExcerpt(translation.description, 180) : '',
+      date: album.eventDate,
+      imageKey: album.coverKey ?? album.items[0]?.media.storageKey ?? null,
+      photoCount: album.items.length,
+      isFallback: isFallbackTranslation(translation, locale),
+    });
+  }
+  return { featured, recent };
 }
 
 export async function getPublishedAlbums(locale: LocaleCode) {

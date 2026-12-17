@@ -60,47 +60,48 @@ enum RegistrationStatus {
 }
 
 model User {
-  id                 String        @id @default(cuid())
-  email              String        @unique
+  id                 String               @id @default(cuid())
+  email              String               @unique
   name               String
   passwordHash       String
-  status             UserStatus    @default(ACTIVE)
-  mustChangePassword Boolean       @default(true)
+  status             UserStatus           @default(ACTIVE)
+  mustChangePassword Boolean              @default(true)
   lastLoginAt        DateTime?
-  createdAt          DateTime      @default(now())
-  updatedAt          DateTime      @updatedAt
+  createdAt          DateTime             @default(now())
+  updatedAt          DateTime             @updatedAt
   roles              UserRole[]
   sections           UserSection[]
   sessions           Session[]
-  pagesCreated       Page[]        @relation("PageCreatedBy")
-  pagesUpdated       Page[]        @relation("PageUpdatedBy")
+  pagesCreated       Page[]               @relation("PageCreatedBy")
+  pagesUpdated       Page[]               @relation("PageUpdatedBy")
   revisions          PageRevision[]
   blogPosts          BlogPost[]
   media              MediaAsset[]
-  enquiriesHandled   Enquiry[]     @relation("EnquiryHandledBy")
+  enquiriesHandled   Enquiry[]            @relation("EnquiryHandledBy")
   resetTokens        PasswordResetToken[]
-  auditLogs          AuditLog[]    @relation("ActorAuditLogs")
+  auditLogs          AuditLog[]           @relation("ActorAuditLogs")
+  experiments        Experiment[]
 }
 
 model UserRole {
   userId String
   role   Role
-  user   User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@id([userId, role])
   @@index([role])
 }
 
 model Section {
-  id          String   @id @default(cuid())
-  key         String   @unique
+  id          String         @id @default(cuid())
+  key         String         @unique
   nameEn      String
   nameGu      String
   nameHi      String
   description String?
-  sortOrder   Int      @default(0)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  sortOrder   Int            @default(0)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
   users       UserSection[]
   pages       Page[]
   notices     Notice[]
@@ -139,36 +140,36 @@ model Session {
 }
 
 model PasswordResetToken {
-  id        String   @id @default(cuid())
-  tokenHash String   @unique
+  id        String    @id @default(cuid())
+  tokenHash String    @unique
   userId    String
   expiresAt DateTime
   usedAt    DateTime?
-  createdAt DateTime @default(now())
-  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
   @@index([expiresAt])
 }
 
 model Page {
-  id          String           @id @default(cuid())
-  path        String           @unique
-  sectionId   String
-  parentPath  String?
-  status      ContentStatus    @default(DRAFT)
-  isSystem    Boolean          @default(false)
-  featured    Boolean          @default(false)
-  sortOrder   Int              @default(0)
-  coverKey    String?
-  publishedAt DateTime?
-  createdById String
-  updatedById String
-  createdAt   DateTime         @default(now())
-  updatedAt   DateTime         @updatedAt
-  section     Section          @relation(fields: [sectionId], references: [id])
-  createdBy   User             @relation("PageCreatedBy", fields: [createdById], references: [id])
-  updatedBy   User             @relation("PageUpdatedBy", fields: [updatedById], references: [id])
+  id           String            @id @default(cuid())
+  path         String            @unique
+  sectionId    String
+  parentPath   String?
+  status       ContentStatus     @default(DRAFT)
+  isSystem     Boolean           @default(false)
+  featured     Boolean           @default(false)
+  sortOrder    Int               @default(0)
+  coverKey     String?
+  publishedAt  DateTime?
+  createdById  String
+  updatedById  String
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  section      Section           @relation(fields: [sectionId], references: [id])
+  createdBy    User              @relation("PageCreatedBy", fields: [createdById], references: [id])
+  updatedBy    User              @relation("PageUpdatedBy", fields: [updatedById], references: [id])
   translations PageTranslation[]
   revisions    PageRevision[]
 
@@ -195,7 +196,7 @@ model PageTranslation {
 }
 
 model PageRevision {
-  id         String   @id @default(cuid())
+  id         String        @id @default(cuid())
   pageId     String
   locale     Locale
   title      String
@@ -204,26 +205,26 @@ model PageRevision {
   status     ContentStatus
   note       String?
   editedById String
-  createdAt  DateTime @default(now())
-  page       Page     @relation(fields: [pageId], references: [id], onDelete: Cascade)
-  editedBy   User     @relation(fields: [editedById], references: [id])
+  createdAt  DateTime      @default(now())
+  page       Page          @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  editedBy   User          @relation(fields: [editedById], references: [id])
 
   @@index([pageId, createdAt])
 }
 
 model BlogPost {
-  id          String        @id @default(cuid())
-  slug        String        @unique
-  sectionId   String
-  status      ContentStatus @default(DRAFT)
-  publishedAt DateTime?
-  category    String?
-  coverKey    String?
-  createdById String
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
-  section     Section       @relation(fields: [sectionId], references: [id])
-  createdBy   User          @relation(fields: [createdById], references: [id])
+  id           String            @id @default(cuid())
+  slug         String            @unique
+  sectionId    String
+  status       ContentStatus     @default(DRAFT)
+  publishedAt  DateTime?
+  category     String?
+  coverKey     String?
+  createdById  String
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  section      Section           @relation(fields: [sectionId], references: [id])
+  createdBy    User              @relation(fields: [createdById], references: [id])
   translations BlogTranslation[]
 
   @@index([status, publishedAt])
@@ -245,18 +246,18 @@ model BlogTranslation {
 }
 
 model Notice {
-  id          String        @id @default(cuid())
-  slug        String        @unique
-  sectionId   String
-  status      ContentStatus @default(DRAFT)
-  isPinned    Boolean       @default(false)
-  publishAt   DateTime?
-  expireAt    DateTime?
-  createdById String
-  updatedById String?
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
-  section     Section       @relation(fields: [sectionId], references: [id])
+  id           String              @id @default(cuid())
+  slug         String              @unique
+  sectionId    String
+  status       ContentStatus       @default(DRAFT)
+  isPinned     Boolean             @default(false)
+  publishAt    DateTime?
+  expireAt     DateTime?
+  createdById  String
+  updatedById  String?
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+  section      Section             @relation(fields: [sectionId], references: [id])
   translations NoticeTranslation[]
   attachments  NoticeAttachment[]
 
@@ -265,14 +266,14 @@ model Notice {
 }
 
 model NoticeTranslation {
-  id        String @id @default(cuid())
+  id        String  @id @default(cuid())
   noticeId  String
   locale    Locale
   title     String
-  bodyHtml  String @default("")
+  bodyHtml  String  @default("")
   linkUrl   String?
   linkLabel String?
-  notice    Notice @relation(fields: [noticeId], references: [id], onDelete: Cascade)
+  notice    Notice  @relation(fields: [noticeId], references: [id], onDelete: Cascade)
 
   @@unique([noticeId, locale])
 }
@@ -287,37 +288,48 @@ model NoticeAttachment {
 }
 
 model Event {
-  id                    String        @id @default(cuid())
-  slug                  String        @unique
-  sectionId             String
-  status                ContentStatus @default(DRAFT)
-  startAt               DateTime
-  endAt                 DateTime?
-  allDay                Boolean       @default(false)
-  location              String?
-  registrationEnabled   Boolean       @default(false)
-  registrationDeadline  DateTime?
-  capacity              Int?
-  coverKey              String?
-  createdById           String
-  createdAt             DateTime      @default(now())
-  updatedAt             DateTime      @updatedAt
-  section               Section       @relation(fields: [sectionId], references: [id])
-  translations          EventTranslation[]
-  registrations         EventRegistration[]
+  id                   String              @id @default(cuid())
+  slug                 String              @unique
+  sectionId            String
+  status               ContentStatus       @default(DRAFT)
+  startAt              DateTime
+  endAt                DateTime?
+  allDay               Boolean             @default(false)
+  location             String?
+  registrationEnabled  Boolean             @default(false)
+  registrationDeadline DateTime?
+  capacity             Int?
+  coverKey             String?
+  /// Homepage lead story. At most one event is featured at a time (enforced by the service).
+  featured             Boolean             @default(false)
+  /// One of EVENT_CATEGORIES (src/lib/event-categories.ts); null = uncategorised.
+  category             String?
+  /// Photo album of the event (photos, captions and cover are managed in the gallery).
+  albumId              String?
+  createdById          String
+  createdAt            DateTime            @default(now())
+  updatedAt            DateTime            @updatedAt
+  section              Section             @relation(fields: [sectionId], references: [id])
+  album                GalleryAlbum?       @relation(fields: [albumId], references: [id], onDelete: SetNull)
+  translations         EventTranslation[]
+  registrations        EventRegistration[]
 
   @@index([status, startAt])
+  @@index([status, featured])
   @@index([sectionId])
+  @@index([albumId])
 }
 
 model EventTranslation {
-  id          String @id @default(cuid())
+  id          String  @id @default(cuid())
   eventId     String
   locale      Locale
   title       String
-  description String @default("")
+  /// Short plain-text teaser used on the homepage and in listings.
+  summary     String?
+  description String  @default("")
   location    String?
-  event       Event  @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  event       Event   @relation(fields: [eventId], references: [id], onDelete: Cascade)
 
   @@unique([eventId, locale])
 }
@@ -341,19 +353,19 @@ model EventRegistration {
 }
 
 model Announcement {
-  id          String        @id @default(cuid())
-  enabled     Boolean       @default(false)
-  status      ContentStatus @default(DRAFT)
-  startAt     DateTime
-  endAt       DateTime
-  timezone    String        @default("Asia/Kolkata")
-  linkUrl     String?
-  imageKey    String?
-  sectionId   String?
-  slug        String?       @unique
-  createdById String
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
+  id           String                    @id @default(cuid())
+  enabled      Boolean                   @default(false)
+  status       ContentStatus             @default(DRAFT)
+  startAt      DateTime
+  endAt        DateTime
+  timezone     String                    @default("Asia/Kolkata")
+  linkUrl      String?
+  imageKey     String?
+  sectionId    String?
+  slug         String?                   @unique
+  createdById  String
+  createdAt    DateTime                  @default(now())
+  updatedAt    DateTime                  @updatedAt
   translations AnnouncementTranslation[]
 
   @@index([enabled, status, startAt, endAt])
@@ -372,8 +384,8 @@ model AnnouncementTranslation {
 }
 
 model MediaAsset {
-  id           String    @id @default(cuid())
-  storageKey   String    @unique
+  id           String             @id @default(cuid())
+  storageKey   String             @unique
   originalName String
   mimeType     String
   sizeBytes    Int
@@ -381,13 +393,13 @@ model MediaAsset {
   height       Int?
   kind         MediaKind
   title        String
-  altText      String    @default("")
+  altText      String             @default("")
   caption      String?
-  isPublic     Boolean   @default(true)
+  isPublic     Boolean            @default(true)
   createdById  String?
-  createdAt    DateTime  @default(now())
+  createdAt    DateTime           @default(now())
   archivedAt   DateTime?
-  createdBy    User?     @relation(fields: [createdById], references: [id])
+  createdBy    User?              @relation(fields: [createdById], references: [id])
   albumItems   GalleryItem[]
   noticeLinks  NoticeAttachment[]
 
@@ -396,42 +408,43 @@ model MediaAsset {
 }
 
 model GalleryAlbum {
-  id          String        @id @default(cuid())
-  slug        String        @unique
-  sectionId   String
-  status      ContentStatus @default(DRAFT)
-  eventDate   DateTime?
-  coverKey    String?
-  sortOrder   Int           @default(0)
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
-  section     Section       @relation(fields: [sectionId], references: [id])
+  id           String             @id @default(cuid())
+  slug         String             @unique
+  sectionId    String
+  status       ContentStatus      @default(DRAFT)
+  eventDate    DateTime?
+  coverKey     String?
+  sortOrder    Int                @default(0)
+  createdAt    DateTime           @default(now())
+  updatedAt    DateTime           @updatedAt
+  section      Section            @relation(fields: [sectionId], references: [id])
   translations AlbumTranslation[]
-  items       GalleryItem[]
+  items        GalleryItem[]
+  events       Event[]
 
   @@index([status, sortOrder])
 }
 
 model AlbumTranslation {
-  id        String       @id @default(cuid())
-  albumId   String
-  locale    Locale
-  title     String
+  id          String       @id @default(cuid())
+  albumId     String
+  locale      Locale
+  title       String
   description String?
-  album     GalleryAlbum @relation(fields: [albumId], references: [id], onDelete: Cascade)
+  album       GalleryAlbum @relation(fields: [albumId], references: [id], onDelete: Cascade)
 
   @@unique([albumId, locale])
 }
 
 model GalleryItem {
-  id        String     @id @default(cuid())
+  id        String       @id @default(cuid())
   albumId   String
   mediaId   String
   caption   String?
   altText   String?
-  sortOrder Int        @default(0)
+  sortOrder Int          @default(0)
   album     GalleryAlbum @relation(fields: [albumId], references: [id], onDelete: Cascade)
-  media     MediaAsset @relation(fields: [mediaId], references: [id])
+  media     MediaAsset   @relation(fields: [mediaId], references: [id])
 
   @@index([albumId, sortOrder])
 }
@@ -544,4 +557,66 @@ model TranslationState {
 
   @@unique([entityType, entityId, locale])
   @@index([status])
+}
+
+/// Subject areas of the Science Lab (managed in the admin; names are short labels kept per language).
+model ExperimentCategory {
+  id          String       @id @default(cuid())
+  slug        String       @unique
+  nameEn      String
+  nameGu      String       @default("")
+  nameHi      String       @default("")
+  sortOrder   Int          @default(0)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  experiments Experiment[]
+}
+
+/// A published experiment of the Science Lab (/[locale]/experiments/[slug]).
+model Experiment {
+  id              String                  @id @default(cuid())
+  slug            String                  @unique
+  status          ContentStatus           @default(DRAFT)
+  categoryId      String
+  coverKey        String?
+  featured        Boolean                 @default(false)
+  sortOrder       Int                     @default(0)
+  /// Key of a developer-maintained interactive bench (SIMULATIONS registry); never executable content.
+  simulation      String?
+  /// "introductory" | "intermediate" | "advanced"
+  level           String?
+  durationMinutes Int?
+  publishedAt     DateTime?
+  createdById     String?
+  createdAt       DateTime                @default(now())
+  updatedAt       DateTime                @updatedAt
+  category        ExperimentCategory      @relation(fields: [categoryId], references: [id])
+  createdBy       User?                   @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  translations    ExperimentTranslation[]
+  related         Experiment[]            @relation("ExperimentRelated")
+  relatedTo       Experiment[]            @relation("ExperimentRelated")
+
+  @@index([status, featured])
+  @@index([categoryId, status])
+}
+
+/// Experiment text per language. List fields (materials, procedure) hold one item per line.
+model ExperimentTranslation {
+  id           String     @id @default(cuid())
+  experimentId String
+  locale       Locale
+  title        String
+  summary      String     @default("")
+  overview     String     @default("")
+  principle    String?
+  materials    String?
+  safety       String?
+  procedure    String?
+  observations String?
+  explanation  String?
+  conclusion   String?
+  updatedAt    DateTime   @updatedAt
+  experiment   Experiment @relation(fields: [experimentId], references: [id], onDelete: Cascade)
+
+  @@unique([experimentId, locale])
 }

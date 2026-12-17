@@ -186,6 +186,9 @@ export async function registerForEventAction(
     if (isAppError(error) && error.code === 'RATE_LIMITED') {
       return { status: 'error', message: dict['forms.validation.rateLimited'] };
     }
+    if (isAppError(error) && error.code === 'CONFLICT') {
+      return { status: 'error', message: dict['events.registrationClosed'] };
+    }
     if (isAppError(error)) {
       return { status: 'error', message: error.message, fieldErrors: error.fieldErrors };
     }

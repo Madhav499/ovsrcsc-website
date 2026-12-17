@@ -7,7 +7,7 @@ import { assertPermission, requireActor } from '@/server/auth/actor';
 import { writeAuditLog } from '@/server/services/audit';
 import { listTranslatableEntities, translateEntity, type TranslatableType, type TranslateResult } from '@/server/translation/service';
 
-const TYPES: readonly TranslatableType[] = ['Page', 'BlogPost', 'Notice', 'Event', 'Announcement', 'GalleryAlbum'];
+const TYPES: readonly TranslatableType[] = ['Page', 'BlogPost', 'Notice', 'Event', 'Announcement', 'GalleryAlbum', 'Experiment'];
 
 export interface TranslationActionState {
   status: 'idle' | 'success' | 'error';
