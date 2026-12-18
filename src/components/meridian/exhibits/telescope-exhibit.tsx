@@ -2,7 +2,8 @@
 
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
-import { animate, useMotionValue, useReducedMotion } from 'framer-motion';
+import { animate, useMotionValue } from 'framer-motion';
+import { useReducedMotionAfterHydration } from '@/components/meridian/motion/reveal';
 import { Box, RotateCcw, RotateCw } from 'lucide-react';
 import { Component, useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from 'react';
 import poster from '@/assets/meridian/models/dobsonian-poster.png';
@@ -53,7 +54,7 @@ export function TelescopeExhibit({ labels }: { labels: TelescopeExhibitLabels })
   const ref = useRef<HTMLDivElement>(null);
   const panelId = useId();
   const altId = useId();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionAfterHydration();
   const [capability, setCapability] = useState<Capability>('pending');
   const [wanted, setWanted] = useState(false);
   const [near, setNear] = useState(false);

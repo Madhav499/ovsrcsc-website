@@ -3,7 +3,8 @@
 import Image, { type StaticImageData } from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { motion, useMotionValue, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useMotionValue, useScroll, useTransform } from 'framer-motion';
+import { useReducedMotionAfterHydration } from '@/components/meridian/motion/reveal';
 import { useEffect, useRef, useState, type FocusEvent, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import { ScrollLinked } from './scroll-linked';
@@ -37,7 +38,7 @@ const PANEL = 'w-[min(82vw,30rem)] shrink-0 snap-start lg:w-[clamp(24rem,30vw,32
 export function NightJourney({ intro, dusk, hint, panels, figureLabel, cta, closing }: NightJourneyProps) {
   const outer = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLOListElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionAfterHydration();
   const [pinned, setPinned] = useState(false);
   const [height, setHeight] = useState<number | null>(null);
   const distance = useMotionValue(0);

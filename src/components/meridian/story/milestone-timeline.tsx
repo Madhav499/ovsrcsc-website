@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import { useReducedMotionAfterHydration } from '@/components/meridian/motion/reveal';
 import { useRef } from 'react';
 
 export interface Milestone {
@@ -17,7 +18,7 @@ const EASE_OUT = [0.19, 1, 0.22, 1] as const;
  */
 export function MilestoneTimeline({ items, title }: { items: Milestone[]; title: string }) {
   const ref = useRef<HTMLOListElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionAfterHydration();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.8', 'end 0.55'] });
   const fill = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.001 });
 
@@ -35,10 +36,10 @@ export function MilestoneTimeline({ items, title }: { items: Milestone[]; title:
           <motion.li
             key={item.year}
             className="relative"
-            initial={reduce ? false : { opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '0px 0px -30% 0px' }}
-            transition={{ duration: 0.8, ease: EASE_OUT }}
+            transition={reduce ? { duration: 0 } : { duration: 0.8, ease: EASE_OUT }}
           >
             <span
               aria-hidden="true"

@@ -1,6 +1,6 @@
 'use client';
 
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotionAfterHydration } from '@/components/meridian/motion/reveal';
 import { Pause, Play } from 'lucide-react';
 import { useCallback, useEffect, useId, useRef, useState, type PointerEvent } from 'react';
 import type { LocaleCode } from '@/lib/constants';
@@ -52,7 +52,7 @@ const toRad = (deg: number) => (deg * Math.PI) / 180;
  */
 export function PendulumLab({ labels, locale }: { labels: PendulumLabels; locale: LocaleCode }) {
   const id = useId();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionAfterHydration();
   const [length, setLength] = useState(1);
   const [angle, setAngle] = useState(20);
   const [body, setBody] = useState<Body>('earth');

@@ -2,7 +2,8 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useReducedMotionAfterHydration } from '@/components/meridian/motion/reveal';
 import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { mediaUrl } from '@/lib/media';
@@ -35,9 +36,10 @@ export interface ReelLabels {
   openAlbum: string;
 }
 
-/** Time each photograph stays, and how long autoplay waits after a visitor takes control. */
-const DURATION = 7000;
-const HOLD_AFTER_INTERACTION = 12000;
+/** Time each photograph stays before the next one (also after any manual change). */
+const DURATION = 5000;
+/** Longest frame counted toward the countdown, so a backgrounded tab never skips a photo on return. */
+const MAX_FRAME_MS = 100;
 const SWIPE_PX = 48;
 /** Slots on the stage: the active photograph and three previews of what comes next. */
 const SLOTS = 4;
@@ -57,19 +59,23 @@ const STAGE_SIZES = '(min-width: 1024px) 40vw, (min-width: 640px) 62vw, 80vw';
  * photos from the CMS. The active photograph is large; the next ones wait
  * beside it in smaller frames and move along as the reel advances.
  *
- * Autoplay advances every 7 s and pauses while the reel is hovered, while
- * any of its controls has focus, for 12 s after any manual navigation, when
- * the page is hidden or the reel is off-screen, and entirely under reduced
- * motion (visitors can still press Play). Every change restarts the timer,
- * so a photo chosen by hand is never skipped immediately.
+ * Autoplay advances every 5 s, forever, looping from the last photo to the
+ * first. One requestAnimationFrame loop is the only timer. It pauses while a
+ * mouse pointer is over the reel, while the visitor is pressing or dragging
+ * it, while a control has keyboard focus, when the tab is hidden or the reel
+ * is off-screen, and while the visitor has chosen Pause; it resumes as soon as
+ * those end. Under reduced motion it does not start on its own (Play is
+ * offered). Every change of photo — automatic or manual — restarts the 5 s
+ * countdown from the photo now shown.
  */
 export function PhotoReel({ slides, labels, numbers }: { slides: ReelSlideData[]; labels: ReelLabels; numbers: string[] }) {
   const id = useId();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionAfterHydration();
   const count = slides.length;
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [hovered, setHovered] = useState(false);
+  const [pressing, setPressing] = useState(false);
   const [focused, setFocused] = useState(false);
   const [announce, setAnnounce] = useState(false);
   const [direction, setDirection] = useState<1 | -1>(1);
@@ -77,7 +83,6 @@ export function PhotoReel({ slides, labels, numbers }: { slides: ReelSlideData[]
   const root = useRef<HTMLElement>(null);
   const bar = useRef<HTMLSpanElement>(null);
   const elapsed = useRef(0);
-  const holdUntil = useRef(0);
   const visible = useRef(true);
   const drag = useRef<{ x: number; y: number; id: number; moved: boolean } | null>(null);
   const suppressClick = useRef(false);
@@ -93,11 +98,9 @@ export function PhotoReel({ slides, labels, numbers }: { slides: ReelSlideData[]
       const target = ((next % count) + count) % count;
       setDirection(next >= index ? 1 : -1);
       setIndex(target);
+      // Restart the countdown from the newly selected photo.
       elapsed.current = 0;
-      if (manual) {
-        holdUntil.current = performance.now() + HOLD_AFTER_INTERACTION;
-        setAnnounce(true);
-      }
+      if (manual) setAnnounce(true);
     },
     [count, index],
   );
@@ -113,7 +116,7 @@ export function PhotoReel({ slides, labels, numbers }: { slides: ReelSlideData[]
     return () => observer.disconnect();
   }, []);
 
-  const paused = !playing || hovered || focused;
+  const paused = !playing || hovered || pressing || focused;
 
   useEffect(() => {
     if (count < 2) return;
@@ -121,10 +124,9 @@ export function PhotoReel({ slides, labels, numbers }: { slides: ReelSlideData[]
     let last = performance.now();
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
-      const dt = now - last;
+      const dt = Math.min(MAX_FRAME_MS, now - last);
       last = now;
-      const running = !paused && visible.current && !document.hidden && now >= holdUntil.current;
-      if (running) elapsed.current += dt;
+      if (visible.current && !document.hidden) elapsed.current += dt;
       if (bar.current) bar.current.style.transform = `scaleX(${Math.min(1, elapsed.current / DURATION)})`;
       if (elapsed.current >= DURATION) {
         elapsed.current = 0;
@@ -133,11 +135,20 @@ export function PhotoReel({ slides, labels, numbers }: { slides: ReelSlideData[]
         setIndex((current) => (current + 1) % count);
       }
     };
+    // While paused there is no loop at all; the countdown keeps its progress
+    // and continues from there when the pause ends.
+    if (paused) {
+      if (bar.current) bar.current.style.transform = `scaleX(${Math.min(1, elapsed.current / DURATION)})`;
+      return;
+    }
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, [paused, count]);
 
   const onKeyDown = (event: KeyboardEvent) => {
+    // Using the keyboard inside the reel counts as keyboard focus, even when
+    // focus first arrived by a mouse click (no new focus event fires then).
+    if (event.key !== 'Escape') setFocused(true);
     if (event.key === 'ArrowRight') {
       event.preventDefault();
       go(index + 1, true);
@@ -151,6 +162,7 @@ export function PhotoReel({ slides, labels, numbers }: { slides: ReelSlideData[]
   const onPointerDown = (event: PointerEvent) => {
     if (event.pointerType === 'mouse' && event.button !== 0) return;
     drag.current = { x: event.clientX, y: event.clientY, id: event.pointerId, moved: false };
+    setPressing(true);
   };
   const onPointerMove = (event: PointerEvent) => {
     const start = drag.current;
@@ -160,6 +172,7 @@ export function PhotoReel({ slides, labels, numbers }: { slides: ReelSlideData[]
   const onPointerUp = (event: PointerEvent) => {
     const start = drag.current;
     drag.current = null;
+    setPressing(false);
     if (!start || start.id !== event.pointerId) return;
     const dx = event.clientX - start.x;
     if (start.moved && Math.abs(dx) >= SWIPE_PX) {
@@ -188,9 +201,13 @@ export function PhotoReel({ slides, labels, numbers }: { slides: ReelSlideData[]
       aria-label={labels.region}
       className="relative"
       onKeyDown={onKeyDown}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      onFocus={() => setFocused(true)}
+      // Hover means a real mouse pointer: taps on touch screens fire no matching
+      // "leave", which used to stop the reel for good.
+      onPointerEnter={(event) => event.pointerType === 'mouse' && setHovered(true)}
+      onPointerLeave={(event) => event.pointerType === 'mouse' && setHovered(false)}
+      // Only keyboard focus pauses: a mouse click leaves focus on the button
+      // and must not keep the reel stopped after the pointer has gone.
+      onFocus={(event) => setFocused((event.target as HTMLElement).matches(':focus-visible'))}
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
       }}
@@ -201,7 +218,16 @@ export function PhotoReel({ slides, labels, numbers }: { slides: ReelSlideData[]
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
-        onPointerCancel={() => (drag.current = null)}
+        onPointerCancel={() => {
+          drag.current = null;
+          setPressing(false);
+        }}
+        onPointerLeave={() => {
+          if (drag.current) {
+            drag.current = null;
+            setPressing(false);
+          }
+        }}
         onClickCapture={onClickCapture}
       >
         {/*
@@ -321,7 +347,6 @@ export function PhotoReel({ slides, labels, numbers }: { slides: ReelSlideData[]
               type="button"
               onClick={() => {
                 setPlaying((value) => !value);
-                holdUntil.current = 0;
               }}
               className="mx-icon-btn size-11"
               aria-label={playing ? labels.pause : labels.play}

@@ -1,7 +1,8 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { motion, useMotionValue, useReducedMotion, useTransform, type MotionValue } from 'framer-motion';
+import { motion, useMotionValue, useTransform, type MotionValue } from 'framer-motion';
+import { useReducedMotionAfterHydration } from '@/components/meridian/motion/reveal';
 import { Component, useEffect, useRef, useState, type ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 import type { AtomControls, AtomFocus } from './atom-scene';
@@ -66,7 +67,7 @@ export function AtomStage({ className, progress, focus = null, controls, onCapab
   const [visible, setVisible] = useState(true);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionAfterHydration();
 
   const zero = useMotionValue(0);
   const scroll = progress ?? zero;

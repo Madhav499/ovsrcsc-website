@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useReducedMotionAfterHydration } from '@/components/meridian/motion/reveal';
 import { useRef, type ReactNode } from 'react';
 
 /**
@@ -17,7 +18,7 @@ export function Parallax({
   strength?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionAfterHydration();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const range = reduceMotion ? 0 : strength / 2;
   const y = useTransform(scrollYProgress, [0, 1], [-range, range]);

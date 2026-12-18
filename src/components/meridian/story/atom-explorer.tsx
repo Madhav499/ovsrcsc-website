@@ -1,6 +1,7 @@
 'use client';
 
-import { animate, useMotionValue, useReducedMotion, useScroll } from 'framer-motion';
+import { animate, useMotionValue, useScroll } from 'framer-motion';
+import { useReducedMotionAfterHydration } from '@/components/meridian/motion/reveal';
 import { RotateCcw, RotateCw } from 'lucide-react';
 import { useId, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
 import { cn } from '@/lib/utils';
@@ -34,7 +35,7 @@ const STEP = Math.PI / 4;
 export function AtomExplorer({ labels, className }: { labels: AtomExplorerLabels; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const panelId = useId();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionAfterHydration();
   const [focus, setFocus] = useState<AtomFocus>(null);
   const yaw = useMotionValue(0);
   const pitch = useMotionValue(0);

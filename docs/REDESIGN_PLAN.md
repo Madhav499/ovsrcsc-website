@@ -82,10 +82,11 @@ calls to action, so a photograph is in the first viewport at every width from 32
   short cascade. Each photo shows its number, category · date (or "Photo archive"), title, its own
   caption or the activity summary, and a link to the event or to that photo in the gallery.
   "Upcoming"/"On now"/"Featured" badges only when true.
-- Navigation: autoplay every 7 s with a progress bar; previous/next; a segment per photo (direct
+- Navigation (revised 2026-12-18): autoplay every **5 s**, looping forever, with a progress bar; previous/next; a segment per photo (direct
   selection); tapping a preview; ArrowLeft/Right; touch swipe and mouse drag (48 px); loops both
-  ways. Pauses on hover, while a control has focus, for 12 s after any manual action (the chosen
-  photo is never skipped), when off-screen or the tab is hidden; Pause/Play button. Reduced motion:
+  ways. Every change (automatic or manual) restarts the 5 s countdown from the photo now shown.
+  Pauses only while a mouse pointer is over it, while it is pressed or dragged, while it has keyboard
+  focus, when off-screen or the tab is hidden, or after Pause; resumes as soon as those end. Reduced motion:
   no autoplay and no movement (Play still offered). WAI carousel roles; changes announced only when
   the visitor caused them.
 - Empty state: the centre's own façade photograph with its caption.

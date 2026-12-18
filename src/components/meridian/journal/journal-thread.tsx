@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
+import { motion, useScroll, useSpring } from 'framer-motion';
+import { useReducedMotionAfterHydration } from '@/components/meridian/motion/reveal';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 
 /**
@@ -11,7 +12,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
  */
 export function JournalThread({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionAfterHydration();
   const [height, setHeight] = useState(0);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 0.6', 'end 0.9'] });
   const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 28, restDelta: 0.001 });

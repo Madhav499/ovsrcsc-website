@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useReducedMotionAfterHydration } from '@/components/meridian/motion/reveal';
 import { useRef, type CSSProperties, type ReactNode } from 'react';
 
 type ScrollOffset = NonNullable<NonNullable<Parameters<typeof useScroll>[0]>['offset']>;
@@ -45,7 +46,7 @@ export function ScrollLinked({
   rest: restAt = 'end',
 }: ScrollLinkedProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionAfterHydration();
   const { scrollYProgress } = useScroll({ target: ref, offset });
   const settle = restAt === 'start' ? 0 : 1;
   const rest = (range: Range) => (reduce ? [range[settle], range[settle]] : [range[0], range[1]]);

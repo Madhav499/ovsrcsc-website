@@ -1,6 +1,6 @@
 'use client';
 
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotionAfterHydration } from '@/components/meridian/motion/reveal';
 import { useEffect, useId, useRef, useState } from 'react';
 import type { LocaleCode } from '@/lib/constants';
 import { formatFixed } from '@/components/meridian/story/format';
@@ -38,7 +38,7 @@ const DOTS = 14;
  */
 export function OhmBench({ labels, locale }: { labels: OhmLabels; locale: LocaleCode }) {
   const id = useId();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionAfterHydration();
   const [voltage, setVoltage] = useState(6);
   const [rIndex, setRIndex] = useState(3);
   const resistance = RESISTORS[rIndex];

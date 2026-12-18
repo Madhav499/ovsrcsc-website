@@ -1,6 +1,6 @@
 'use client';
 
-import { useReducedMotion } from 'framer-motion';
+import { useReducedMotionAfterHydration } from '@/components/meridian/motion/reveal';
 import { Pause, Play } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 
@@ -44,7 +44,7 @@ export interface ScopeLabels {
  */
 export function LissajousScope({ labels }: { labels: ScopeLabels }) {
   const id = useId();
-  const reduce = useReducedMotion();
+  const reduce = useReducedMotionAfterHydration();
   const [ratio, setRatio] = useState(2);
   const [running, setRunning] = useState(true);
   const trace = useRef<SVGPathElement>(null);

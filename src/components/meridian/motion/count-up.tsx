@@ -1,6 +1,7 @@
 'use client';
 
-import { animate, useInView, useReducedMotion } from 'framer-motion';
+import { animate, useInView } from 'framer-motion';
+import { useReducedMotionAfterHydration } from '@/components/meridian/motion/reveal';
 import { useEffect, useRef, useState } from 'react';
 
 interface CountUpProps {
@@ -19,7 +20,7 @@ interface CountUpProps {
 export function CountUp({ value, numberLocale, suffix = '', durationSeconds = 1.6 }: CountUpProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: '0px 0px -15% 0px' });
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = useReducedMotionAfterHydration();
   const [display, setDisplay] = useState(value);
   const armed = useRef(false);
   const format = (n: number) => new Intl.NumberFormat(numberLocale).format(Math.round(n));
