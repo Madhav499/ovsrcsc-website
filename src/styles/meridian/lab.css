@@ -281,5 +281,8 @@
     transition: color var(--mx-duration-fast) var(--mx-ease-out);
   }
   [data-site='meridian'] .lab-toc a:hover { color: var(--lab-fg); }
+  @media (pointer: coarse) {
+    [data-site='meridian'] .lab-toc a { min-height: 2.75rem; }
+  }
   [data-site='meridian'] .lab-toc a span { font-family: var(--mx-font-mono); font-size: 0.6875rem; color: var(--lab-subject); }
 }

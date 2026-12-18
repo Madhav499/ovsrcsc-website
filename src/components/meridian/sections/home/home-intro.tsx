@@ -46,7 +46,7 @@ export function HomeIntro({ locale, dict, index }: { locale: LocaleCode; dict: D
                       alt={dict['mx.home.captionLearning']}
                       fill
                       placeholder="blur"
-                      sizes="(max-width: 1024px) 100vw, 55vw"
+                      sizes="(max-width: 1023px) 100vw, 55vw"
                       className="object-cover"
                     />
                   </Parallax>
@@ -66,7 +66,7 @@ export function HomeIntro({ locale, dict, index }: { locale: LocaleCode; dict: D
                     alt={dict['mx.home.captionMuseum']}
                     fill
                     placeholder="blur"
-                    sizes="(max-width: 1024px) 50vw, 25vw"
+                    sizes="(max-width: 1023px) 50vw, 25vw"
                     className="object-cover"
                   />
                 </div>

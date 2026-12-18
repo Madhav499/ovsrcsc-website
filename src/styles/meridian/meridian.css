@@ -678,6 +678,19 @@
   }
 
   [data-site='meridian'] .mx-link:hover,
+  /* Touch screens: a 44 px tap area around standalone arrow links without
+     moving the underline away from the text. */
+  @media (pointer: coarse) {
+    [data-site='meridian'] .mx-link {
+      position: relative;
+    }
+    [data-site='meridian'] .mx-link::before {
+      content: '';
+      position: absolute;
+      inset: -0.65rem -0.35rem;
+    }
+  }
+
   [data-site='meridian'] .group:hover .mx-link {
     background-size: 100% 1px;
   }
@@ -1340,6 +1353,17 @@
     transition:
       background-color var(--mx-duration) var(--mx-ease-out),
       color var(--mx-duration) var(--mx-ease-out);
+  }
+
+  /* In the mobile menu (and on any touch screen) the language choices are full touch targets. */
+  [data-site='meridian'] dialog .mx-lang a {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+  }
+  @media (pointer: coarse) {
+    [data-site='meridian'] .mx-lang a {
+      min-height: 2.75rem;
+    }
   }
 
   [data-site='meridian'] .mx-lang a:hover {

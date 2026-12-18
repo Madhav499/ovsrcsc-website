@@ -118,7 +118,7 @@ export function LabChapters({ chapters, labels, allHref }: LabChaptersProps) {
             )}
           >
             <div className="mx-plate relative mb-7 aspect-[16/10] lg:hidden">
-              <Image src={chapter.photo} alt="" fill placeholder="blur" sizes="(max-width: 1024px) 100vw, 1px" className="object-cover" />
+              <Image src={chapter.photo} alt="" fill placeholder="blur" sizes="(max-width: 1023px) 100vw, 1px" className="object-cover" />
               <span aria-hidden="true" className="mx-ticks" />
             </div>
             <p className="mx-mono-label text-(--mx-accent)">

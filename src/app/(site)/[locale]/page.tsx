@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import { getDictionary, isLocale } from '@/i18n';
 import type { LocaleCode } from '@/lib/constants';
@@ -73,6 +74,12 @@ export default async function HomePage({ params }: HomePageProps) {
     <>
       <ScrollProgress />
       <HomeOpening locale={locale} dict={dict} slides={reel} />
+      {/*
+        Its own hydration boundary: on a slow connection React can hydrate the
+        header and opening while the rest of the page's data is still
+        streaming, instead of failing and re-rendering the whole page.
+      */}
+      <Suspense fallback={null}>
       <JournalThread>
         <HomeIntro locale={locale} dict={dict} index={next()} />
         <HomeGlance locale={locale} dict={dict} index={next()} />
@@ -93,6 +100,7 @@ export default async function HomePage({ params }: HomePageProps) {
         <HomeNotices locale={locale} dict={dict} notices={notices} index={next()} />
         <HomeVisit locale={locale} dict={dict} settings={settings} index={next()} />
       </JournalThread>
+      </Suspense>
     </>
   );
 }

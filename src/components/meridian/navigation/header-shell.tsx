@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Suspense, useCallback, useEffect, useId, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, ChevronDown, Mail, Menu, Phone, Search, X } from 'lucide-react';
 import type { LocaleCode } from '@/lib/constants';
@@ -127,10 +127,21 @@ export function HeaderShell({ locale, items, contact, labels }: HeaderShellProps
     };
   }, [openKey]);
 
+  // A click right after the pointer arrived (and hover opened the menu) must not close it again.
+  const hoverOpenedAt = useRef<{ key: string; at: number } | null>(null);
   const hoverOpen = useCallback((key: string, pointerType: string) => {
     if (pointerType !== 'mouse') return;
     if (hoverTimer.current) window.clearTimeout(hoverTimer.current);
-    setOpenKey(key);
+    setOpenKey((current) => {
+      if (current !== key) hoverOpenedAt.current = { key, at: performance.now() };
+      return key;
+    });
+  }, []);
+  const toggleMenu = useCallback((key: string) => {
+    const recent = hoverOpenedAt.current;
+    const justHovered = recent?.key === key && performance.now() - recent.at < 500;
+    hoverOpenedAt.current = null;
+    setOpenKey((current) => (current === key && !justHovered ? null : key));
   }, []);
 
   const hoverClose = useCallback((pointerType: string) => {
@@ -189,7 +200,7 @@ export function HeaderShell({ locale, items, contact, labels }: HeaderShellProps
                     submenuLabel={labels.submenu}
                     externalLabel={labels.external}
                     viewSectionLabel={labels.viewSection}
-                    onToggle={() => setOpenKey((current) => (current === item.href ? null : item.href))}
+                    onToggle={() => toggleMenu(item.href)}
                     onClose={() => setOpenKey(null)}
                     onHoverOpen={(pointerType) => hoverOpen(item.href, pointerType)}
                     onHoverClose={hoverClose}
@@ -209,9 +220,7 @@ export function HeaderShell({ locale, items, contact, labels }: HeaderShellProps
             >
               <Search className="size-[1.1rem]" aria-hidden="true" />
             </button>
-            <Suspense fallback={null}>
-              <LanguageSwitcher currentLocale={locale} label={labels.language} className="hidden lg:inline-flex" />
-            </Suspense>
+            <LanguageSwitcher currentLocale={locale} label={labels.language} className="hidden lg:inline-flex" />
             <Link href={contactHref} className="mx-btn mx-btn-primary mx-btn-sm hidden sm:inline-flex">
               {labels.visit}
               <ArrowRight className="mx-btn-icon" aria-hidden="true" />
@@ -594,9 +603,7 @@ function MobileMenu({
           <div className="mt-10 grid gap-8 sm:grid-cols-2">
             <div>
               <p className="mx-mono-label">{labels.language}</p>
-              <Suspense fallback={null}>
-                <LanguageSwitcher currentLocale={locale} label={labels.language} display="full" className="mt-3" />
-              </Suspense>
+              <LanguageSwitcher currentLocale={locale} label={labels.language} display="full" className="mt-3" />
             </div>
             <div className="grid gap-2 text-[0.95rem]">
               {contact.phone ? (

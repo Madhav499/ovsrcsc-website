@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
+import { Suspense } from 'react';
 import { getDictionary, isLocale } from '@/i18n';
 import { LOCALE_LABELS, type LocaleCode } from '@/lib/constants';
 import { meridianFontVariables } from '@/lib/meridian-fonts';
@@ -123,7 +124,10 @@ export default async function LocaleLayout({ children, params }: LocaleLayoutPro
           <main id="main-content" tabIndex={-1} className="outline-none">
             {children}
           </main>
-          <SiteFooter locale={locale} dict={dict} settings={settings} />
+          {/* Own hydration boundary: hydrates independently if it streams in last on a slow connection. */}
+          <Suspense fallback={null}>
+            <SiteFooter locale={locale} dict={dict} settings={settings} />
+          </Suspense>
           {announcement ? (
             <AnnouncementDialog
               announcement={announcement}

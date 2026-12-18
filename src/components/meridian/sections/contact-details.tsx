@@ -36,7 +36,7 @@ export function ContactDetails({ dict, settings }: { dict: Dictionary; settings:
             <h3 className="mx-mono-label">{dict['mx.contact.callUs']}</h3>
             <a
               href={`tel:${settings.contact.phone.replace(/[^\d+]/g, '')}`}
-              className="mx-h4 mt-2 inline-block !font-normal hover:text-(--mx-accent)"
+              className="mx-h4 mt-1 inline-flex min-h-11 items-center !font-normal hover:text-(--mx-accent)"
             >
               {settings.contact.phone}
             </a>
@@ -48,10 +48,10 @@ export function ContactDetails({ dict, settings }: { dict: Dictionary; settings:
           <Mail className="size-6 text-(--mx-accent)" aria-hidden="true" />
           <div className="min-w-0">
             <h3 className="mx-mono-label">{dict['mx.contact.writeTo']}</h3>
-            <ul className="mt-2 grid gap-1">
+            <ul className="mt-1 grid">
               {emails.map((email) => (
                 <li key={email}>
-                  <a href={`mailto:${email}`} className="mx-h4 inline-block break-all !font-normal hover:text-(--mx-accent)">
+                  <a href={`mailto:${email}`} className="mx-h4 inline-flex min-h-11 max-w-full items-center !font-normal [overflow-wrap:anywhere] hover:text-(--mx-accent)">
                     {email}
                   </a>
                 </li>

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ArrowLeft, FlaskConical } from 'lucide-react';
 import type { Dictionary } from '@/i18n';
 import type { LocaleCode } from '@/lib/constants';
+import { cn } from '@/lib/utils';
 
 interface Crumb {
   label: string;
@@ -21,8 +22,10 @@ export function LabBar({ locale, dict, crumbs = [] }: { locale: LocaleCode; dict
           <ol className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1 text-[0.8125rem]">
             {all.map((crumb, index) => {
               const last = index === all.length - 1;
+              // On phones the current page is named by its heading; the trail keeps to one line.
+              const hideOnPhone = last && index > 0;
               return (
-                <li key={`${crumb.label}-${index}`} className="flex min-w-0 items-center gap-2">
+                <li key={`${crumb.label}-${index}`} className={cn('flex min-w-0 items-center gap-2', hideOnPhone && 'max-sm:hidden')}>
                   {index === 0 ? <FlaskConical className="size-4 shrink-0 text-(--lab-signal)" aria-hidden="true" /> : null}
                   {crumb.href && !last ? (
                     <Link href={crumb.href} className="inline-flex min-h-11 items-center font-semibold text-(--lab-fg-2) hover:text-(--lab-fg)">
@@ -33,7 +36,11 @@ export function LabBar({ locale, dict, crumbs = [] }: { locale: LocaleCode; dict
                       {crumb.label}
                     </span>
                   )}
-                  {!last ? <span aria-hidden="true" className="text-(--lab-fg-3)">/</span> : null}
+                  {!last ? (
+                    <span aria-hidden="true" className={cn('text-(--lab-fg-3)', index === all.length - 2 && index > 0 && 'max-sm:hidden')}>
+                      /
+                    </span>
+                  ) : null}
                 </li>
               );
             })}

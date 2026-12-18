@@ -178,7 +178,7 @@ export default async function ExperimentPage({ params }: PageProps) {
               </a>
             ) : null}
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-(--mx-radius-md) border border-(--lab-line)">
+          <div className={`relative aspect-[4/3] overflow-hidden rounded-(--mx-radius-md) border border-(--lab-line) ${hasCover ? '' : 'max-lg:hidden'}`}>
             {hasCover ? (
               <CmsImage storageKey={experiment.coverKey!} alt="" sizes="(min-width: 1024px) 40vw, 100vw" priority />
             ) : (

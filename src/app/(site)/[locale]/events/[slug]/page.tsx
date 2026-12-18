@@ -104,7 +104,7 @@ export default async function EventDetailPage({ params }: EventDetailProps) {
         aside={
           event.imageKey && isImageKey(event.imageKey) ? (
             <figure className="mx-plate relative aspect-[4/3] w-full">
-              <CmsImage storageKey={event.imageKey} alt={event.title} sizes="(max-width: 1024px) 100vw, 40vw" priority />
+              <CmsImage storageKey={event.imageKey} alt={event.title} sizes="(max-width: 1023px) 100vw, 40vw" priority />
               <span aria-hidden="true" className="mx-ticks" />
             </figure>
           ) : undefined

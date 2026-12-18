@@ -48,8 +48,8 @@ export default async function EnquiriesPage({ params }: EnquiriesPageProps) {
         meta={
           <ol className="grid max-w-3xl gap-px overflow-hidden rounded-(--mx-radius-sm) border border-(--mx-line) bg-(--mx-line) sm:grid-cols-3">
             {TRACKS.map((key, index) => (
-              <li key={key} className="bg-(--mx-midnight) p-5">
-                <span className="mx-mono-label text-(--mx-amber)">{indexLabel(index + 1)}</span>
+              <li key={key} className="bg-(--mx-raised) p-5">
+                <span className="mx-mono-label text-(--mx-brass-ink)">{indexLabel(index + 1)}</span>
                 <p className="mt-2 text-[0.9375rem] leading-snug text-(--mx-fg-2)">{dict[key]}</p>
               </li>
             ))}

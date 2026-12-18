@@ -30,7 +30,7 @@ export function HomeShadow({ locale, dict, index }: { locale: LocaleCode; dict: 
                   alt={dict['mx.home.discoveryCaption']}
                   fill
                   placeholder="blur"
-                  sizes="(max-width: 1024px) 18rem, 20vw"
+                  sizes="(max-width: 1023px) 18rem, 20vw"
                   className="object-cover"
                 />
                 <span aria-hidden="true" className="mx-ticks" />

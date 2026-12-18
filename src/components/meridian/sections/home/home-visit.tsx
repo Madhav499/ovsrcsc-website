@@ -33,7 +33,7 @@ export function HomeVisit({
                 alt={dict['mx.home.visitCaption']}
                 fill
                 placeholder="blur"
-                sizes="(max-width: 1024px) 100vw, 58vw"
+                sizes="(max-width: 1023px) 100vw, 58vw"
                 className="object-cover"
               />
               </ScrollLinked>

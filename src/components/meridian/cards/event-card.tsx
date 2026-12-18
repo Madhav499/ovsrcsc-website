@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, Clock, MapPin } from 'lucide-react';
 import type { Dictionary } from '@/i18n';
 import type { LocaleCode } from '@/lib/constants';
-import { formatEventRange } from '@/lib/dates';
+import { formatDate, formatEventRange } from '@/lib/dates';
 import { excerptFromHtml } from '@/lib/sanitize';
 import type { PublicEvent } from '@/server/public/queries';
 import { cn } from '@/lib/utils';
@@ -51,7 +51,13 @@ export function EventCard({
           className,
         )}
       >
-        <div className="mx-plate mx-zoom relative aspect-[4/3] rounded-none md:aspect-auto md:min-h-[24rem]">
+        <div
+          className={cn(
+            'mx-plate mx-zoom relative aspect-[4/3] rounded-none md:aspect-auto md:min-h-[24rem]',
+            // Without a photograph the date beside the title says it all on phones.
+            !(event.imageKey && isImageKey(event.imageKey)) && 'max-md:hidden',
+          )}
+        >
           {event.imageKey && isImageKey(event.imageKey) ? (
             <CmsImage
               storageKey={event.imageKey}
@@ -59,9 +65,12 @@ export function EventCard({
               sizes="(max-width: 768px) 100vw, 50vw"
             />
           ) : (
-            <div className="mx-surface-dark absolute inset-0">
-              <div aria-hidden="true" className="mx-atmosphere absolute inset-0" />
-              <div aria-hidden="true" className="mx-starfield absolute inset-0" />
+            <div aria-hidden="true" className="mx-surface-mineral absolute inset-0 flex flex-col justify-end p-8">
+              <div className="mx-gridlines absolute inset-0 opacity-40" />
+              <p className="mx-mono-label relative">{event.sectionName}</p>
+              <p className="mx-serif-accent relative mt-2 text-[clamp(2rem,1.4rem+2vw,3rem)] leading-none text-(--mx-accent)">
+                {formatDate(event.startAt, locale, { month: 'long', year: 'numeric' })}
+              </p>
             </div>
           )}
           <span aria-hidden="true" className="mx-ticks" />

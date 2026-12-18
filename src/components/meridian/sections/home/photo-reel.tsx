@@ -45,8 +45,8 @@ const SWIPE_PX = 48;
 const SLOTS = 4;
 
 const SLOT_CLASS = [
-  'w-[78%] h-full sm:w-[64%] lg:w-[61%]',
-  'w-[34%] h-[68%] sm:w-[22%] sm:h-[70%] lg:w-[21%] lg:h-[66%]',
+  'w-[84%] h-full sm:w-[64%] lg:w-[61%]',
+  'w-[30%] h-[68%] sm:w-[22%] sm:h-[70%] lg:w-[21%] lg:h-[66%]',
   'w-[22%] h-[50%] sm:w-[15%] sm:h-[52%] lg:w-[14%] lg:h-[48%]',
   'w-[16%] h-[38%] sm:w-[12%] sm:h-[40%] lg:w-[11%] lg:h-[36%]',
 ];
@@ -167,7 +167,12 @@ export function PhotoReel({ slides, labels, numbers }: { slides: ReelSlideData[]
   const onPointerMove = (event: PointerEvent) => {
     const start = drag.current;
     if (!start || start.id !== event.pointerId) return;
-    if (Math.abs(event.clientX - start.x) > 8 && Math.abs(event.clientX - start.x) > Math.abs(event.clientY - start.y)) start.moved = true;
+    if (!start.moved && Math.abs(event.clientX - start.x) > 8 && Math.abs(event.clientX - start.x) > Math.abs(event.clientY - start.y)) {
+      start.moved = true;
+      // Once it is a drag, keep receiving the pointer even beyond the stage's edge.
+      // (Not on pointerdown: a plain click must still reach the photo's link.)
+      (event.currentTarget as HTMLElement).setPointerCapture?.(event.pointerId);
+    }
   };
   const onPointerUp = (event: PointerEvent) => {
     const start = drag.current;
@@ -214,19 +219,13 @@ export function PhotoReel({ slides, labels, numbers }: { slides: ReelSlideData[]
     >
       {/* Stage: the photographs, moving horizontally */}
       <div
-        className="relative h-[min(64vw,25rem)] touch-pan-y select-none overflow-hidden sm:h-[min(52vw,30rem)] lg:h-[clamp(22rem,calc(100svh-var(--mx-header-h)-15.5rem),36rem)]"
+        className="relative h-[min(56vw,25rem)] touch-pan-y select-none overflow-hidden sm:h-[min(52vw,30rem)] lg:h-[clamp(22rem,calc(100svh-var(--mx-header-h)-15.5rem),36rem)]"
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
         onPointerCancel={() => {
           drag.current = null;
           setPressing(false);
-        }}
-        onPointerLeave={() => {
-          if (drag.current) {
-            drag.current = null;
-            setPressing(false);
-          }
         }}
         onClickCapture={onClickCapture}
       >
@@ -371,7 +370,7 @@ export function PhotoReel({ slides, labels, numbers }: { slides: ReelSlideData[]
                 onClick={() => go(position, true)}
                 aria-current={position === index ? 'true' : undefined}
                 aria-label={`${labels.show} ${numbers[position]} ${labels.of} ${numbers[count - 1]}: ${slide.title}`}
-                className="group flex h-6 w-full items-center pointer-coarse:h-9"
+                className="group flex h-6 w-full items-center pointer-coarse:h-11"
               >
                 <span className="relative block h-[3px] w-full overflow-hidden rounded-full bg-(--mx-line-strong) transition-colors group-hover:bg-(--mx-fg-3)">
                   {position === index ? (

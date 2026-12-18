@@ -75,7 +75,7 @@ export default async function VisitPage({ params }: VisitPageProps) {
               <span className="mx-eyebrow-index">01</span>
               {dict['mx.visit.essentials']}
             </h2>
-            <dl aria-labelledby="visit-essentials" className="mt-4 grid gap-px overflow-hidden rounded-(--mx-radius-md) border border-(--mx-line) bg-(--mx-line) sm:grid-cols-2">
+            <dl aria-labelledby="visit-essentials" className="mt-4 grid gap-px overflow-hidden rounded-(--mx-radius-md) border border-(--mx-line) bg-(--mx-line) sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                 {contact.address ? (
                   <div className="bg-(--mx-ivory) p-5">
                     <dt className="mx-mono-label flex items-center gap-2"><MapPin className="size-3.5 text-(--mx-accent-2)" aria-hidden="true" />{dict['contact.addressLabel']}</dt>
@@ -109,7 +109,7 @@ export default async function VisitPage({ params }: VisitPageProps) {
                   <div className="bg-(--mx-ivory) p-5">
                     <dt className="mx-mono-label flex items-center gap-2"><Mail className="size-3.5 text-(--mx-accent-2)" aria-hidden="true" />{dict['mx.contact.writeTo']}</dt>
                     {emails.map((email) => (
-                      <dd key={email} className="mt-3 break-all">
+                      <dd key={email} className="mt-3 [overflow-wrap:anywhere]">
                         <a href={`mailto:${email}`} className="text-[0.9375rem] font-semibold hover:text-(--mx-accent)">{email}</a>
                       </dd>
                     ))}

@@ -60,10 +60,10 @@ export function HomeOpening({ locale, dict, slides }: { locale: LocaleCode; dict
       <div aria-hidden="true" className="mx-gridlines pointer-events-none absolute inset-x-0 top-0 h-80 opacity-30 [mask-image:linear-gradient(180deg,#000,transparent)]" />
       <div className="mx-container relative grid gap-x-12 gap-y-6 pb-12 pt-6 sm:pt-8 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:pb-16 lg:pt-10">
         {/* Identity */}
-        <div className="min-w-0 lg:col-span-4 lg:row-start-1">
+        <div className="min-w-0 lg:col-span-5 lg:row-start-1 xl:col-span-4">
           <p className="mx-eyebrow">{dict['mx.home.heroEyebrow']}</p>
           <h1 id="opening-title" className="mt-4 lg:mt-6">
-            <span className="mx-display block text-[clamp(2.4rem,1.6rem+3.6vw,4.6rem)] leading-[0.98]">{dict['mx.brand.familiar']}</span>
+            <span className="mx-display block text-[clamp(2.3rem,1.5rem+2.6vw,4.4rem)] leading-[0.98]">{dict['mx.brand.familiar']}</span>
             <span className="mx-serif-accent mt-3 block max-w-[24ch] text-[clamp(1.05rem,0.95rem+0.5vw,1.35rem)] leading-snug text-(--mx-accent)">
               {dict['site.name']}
             </span>
@@ -72,7 +72,7 @@ export function HomeOpening({ locale, dict, slides }: { locale: LocaleCode; dict
         </div>
 
         {/* Photographs of the centre's activities */}
-        <div className="min-w-0 lg:col-span-8 lg:col-start-5 lg:row-span-2 lg:row-start-1">
+        <div className="min-w-0 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 xl:col-span-8 xl:col-start-5">
           {data.length ? (
             <PhotoReel
               slides={data}
@@ -92,7 +92,7 @@ export function HomeOpening({ locale, dict, slides }: { locale: LocaleCode; dict
           ) : (
             // No published photographs yet: the centre itself, never an empty frame.
             <figure>
-              <div className="relative h-[min(64vw,25rem)] overflow-hidden rounded-(--mx-radius-sm) sm:h-[min(52vw,30rem)] lg:h-[clamp(22rem,calc(100svh-var(--mx-header-h)-15.5rem),36rem)]">
+              <div className="relative h-[min(56vw,25rem)] overflow-hidden rounded-(--mx-radius-sm) sm:h-[min(52vw,30rem)] lg:h-[clamp(22rem,calc(100svh-var(--mx-header-h)-15.5rem),36rem)]">
                 <Image src={BRAND_PHOTOS.centreFacade} alt={dict['mx.home.visitCaption']} fill priority sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
               </div>
               <figcaption className="mx-meta mt-3">{dict['mx.home.visitCaption']}</figcaption>
@@ -101,7 +101,7 @@ export function HomeOpening({ locale, dict, slides }: { locale: LocaleCode; dict
         </div>
 
         {/* Next steps and a verified distinction */}
-        <div className="min-w-0 lg:col-span-4 lg:row-start-2 lg:mt-4 lg:self-start">
+        <div className="min-w-0 lg:col-span-5 lg:row-start-2 lg:mt-4 lg:self-start xl:col-span-4">
           <div className="flex flex-wrap gap-3">
             <Link href={`${p}/visit`} className="mx-btn mx-btn-primary">
               {dict['home.ctaSecondary']}

@@ -150,6 +150,12 @@ function solveKepler(M: number, e: number) {
   return E;
 }
 
+/** "a (b)" → ["a", "(b)"]; text without a parenthesis stays on one line. */
+const splitNote = (text: string) => {
+  const at = text.indexOf(' (');
+  return at > 0 ? [text.slice(0, at), text.slice(at + 1)] : [text];
+};
+
 export function KeplerFigure({ labels, ...base }: FigureBase & { labels: { perihelion: string; aphelion: string; equalAreas: string; eccentricity: string } }) {
   const cx = 200;
   const cy = 160;
@@ -168,7 +174,7 @@ export function KeplerFigure({ labels, ...base }: FigureBase & { labels: { perih
   };
   const dM = 0.42; // the same time interval at both ends of the orbit
   return (
-    <Diagram viewBox="0 0 400 330" {...base}>
+    <Diagram viewBox="0 0 400 345" {...base}>
       <ellipse cx={cx} cy={cy} rx={a} ry={f(b)} className="mx-d-ink mx-draw" {...d(0)} />
       <line x1={cx - a} y1={cy} x2={cx + a} y2={cy} className="mx-d-faint mx-d-dash mx-draw" {...d(1)} />
       <path d={sector(-dM / 2, dM / 2)} fill="var(--mx-brass)" opacity={0.28} className="mx-draw-fade" />
@@ -181,7 +187,14 @@ export function KeplerFigure({ labels, ...base }: FigureBase & { labels: { perih
       <text x={cx + a} y={cy + 66} textAnchor="end">{labels.perihelion}</text>
       <text x={cx - a} y={cy + 50}>{labels.aphelion}</text>
       <text x={cx} y={14} textAnchor="middle" className="mx-d-label-mark">{labels.equalAreas}</text>
-      <text x={cx} y={324} textAnchor="middle">{labels.eccentricity}</text>
+      {/* Two lines (split before the parenthesis) so the note fits the drawing on phones. */}
+      <text x={cx} y={318} textAnchor="middle">
+        {splitNote(labels.eccentricity).map((line, i) => (
+          <tspan key={i} x={cx} dy={i === 0 ? 0 : 17}>
+            {line}
+          </tspan>
+        ))}
+      </text>
     </Diagram>
   );
 }

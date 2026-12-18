@@ -121,7 +121,7 @@ export function NightJourney({ intro, dusk, hint, panels, figureLabel, cta, clos
               <li key={panel.key} className={PANEL}>
                 <figure>
                   <div className="mx-plate relative aspect-[4/5] overflow-hidden">
-                    <Image src={panel.photo} alt={panel.caption} fill placeholder="blur" sizes="(max-width: 1024px) 82vw, 32vw" className="object-cover" />
+                    <Image src={panel.photo} alt={panel.caption} fill placeholder="blur" sizes="(max-width: 1023px) 82vw, 32vw" className="object-cover" />
                     <span aria-hidden="true" className="mx-ticks" />
                   </div>
                   <figcaption className="mt-4">

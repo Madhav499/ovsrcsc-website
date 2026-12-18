@@ -72,7 +72,7 @@ export function ArticleCard({
       <article className={cn('group relative grid gap-8 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-center lg:gap-14', className)}>
         <div className="mx-plate mx-zoom relative aspect-[16/11]">
           {post.coverKey ? (
-            <CmsImage storageKey={post.coverKey} alt="" sizes="(max-width: 1024px) 100vw, 55vw" priority={priority} />
+            <CmsImage storageKey={post.coverKey} alt="" sizes="(max-width: 1023px) 100vw, 55vw" priority={priority} />
           ) : (
             <CoverFallback />
           )}
@@ -104,7 +104,7 @@ export function ArticleCard({
     <article className={cn('group relative flex flex-col', className)}>
       <div className="mx-plate mx-zoom relative aspect-[4/3]">
         {post.coverKey ? (
-          <CmsImage storageKey={post.coverKey} alt="" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" />
+          <CmsImage storageKey={post.coverKey} alt="" sizes="(max-width: 640px) 100vw, (max-width: 1023px) 50vw, 33vw" />
         ) : (
           <CoverFallback />
         )}

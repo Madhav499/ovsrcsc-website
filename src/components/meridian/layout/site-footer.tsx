@@ -112,7 +112,7 @@ export function SiteFooter({ locale, dict, settings }: SiteFooterProps) {
             ) : null}
             {settings.contact.phone ? (
               <li>
-                <a href={`tel:${settings.contact.phone.replace(/[^\d+]/g, '')}`} className="flex items-center gap-3 text-(--mx-fg-2) hover:text-(--mx-fg)">
+                <a href={`tel:${settings.contact.phone.replace(/[^\d+]/g, '')}`} className="flex min-h-11 items-center gap-3 text-(--mx-fg-2) hover:text-(--mx-fg)">
                   <Phone className="size-4 shrink-0 text-(--mx-cyan)" aria-hidden="true" />
                   <span className="sr-only">{dict['footer.phoneLabel']}: </span>
                   {settings.contact.phone}
@@ -123,7 +123,7 @@ export function SiteFooter({ locale, dict, settings }: SiteFooterProps) {
               .filter((email, index, list) => email && list.indexOf(email) === index)
               .map((email) => (
                 <li key={email}>
-                  <a href={`mailto:${email}`} className="flex items-center gap-3 break-all text-(--mx-fg-2) hover:text-(--mx-fg)">
+                  <a href={`mailto:${email}`} className="flex min-h-11 items-center gap-3 text-(--mx-fg-2) [overflow-wrap:anywhere] hover:text-(--mx-fg)">
                     <Mail className="size-4 shrink-0 text-(--mx-cyan)" aria-hidden="true" />
                     <span className="sr-only">{dict['footer.emailLabel']}: </span>
                     {email}

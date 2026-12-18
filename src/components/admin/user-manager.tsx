@@ -190,7 +190,7 @@ export default function UserManager({ users, sections, currentUserId }: UserMana
                   type="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Search peopleâ€¦"
+                  placeholder="Search people…"
                   className="admin-input !w-52 !py-1.5 !pl-9 max-sm:!w-full"
                 />
               </label>
@@ -229,7 +229,7 @@ export default function UserManager({ users, sections, currentUserId }: UserMana
                     </p>
                     <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-ink-muted">
                       <span className="truncate">{user.email}</span>
-                      <span className="font-semibold">{user.roles.filter((role) => role !== 'SUPER_ADMIN').map((role) => ROLE_OPTIONS.find((option) => option.value === role)?.label ?? role).join(' Â· ') || 'â€”'}</span>
+                      <span className="font-semibold">{user.roles.filter((role) => role !== 'SUPER_ADMIN').map((role) => ROLE_OPTIONS.find((option) => option.value === role)?.label ?? role).join(' · ') || '—'}</span>
                       <span>{user.sections.length} section{user.sections.length === 1 ? '' : 's'}</span>
                       {user.mustChangePassword ? <span className="text-danger font-semibold">Password change pending</span> : null}
                     </div>
@@ -482,7 +482,7 @@ function UserForm({
         {!startEdit ? <input type="hidden" name="email" value={values.email} /> : null}
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-6 py-4">
-          <h2 className="font-display text-lg font-semibold">{user ? `Edit member Â· ${user.name}` : 'Add team member'}</h2>
+          <h2 className="font-display text-lg font-semibold">{user ? `Edit member · ${user.name}` : 'Add team member'}</h2>
           <button type="button" onClick={onClose} className="admin-btn admin-btn-ghost !py-1.5 !text-xs">
             <X className="size-3.5" aria-hidden="true" />
             Cancel
@@ -674,7 +674,7 @@ function UserForm({
                     )}
                   >
                     <button type="button" onClick={() => toggleSection(section.value)} className="font-semibold">
-                      {owned ? 'âœ“ ' : '+ '}
+                      {owned ? '✓ ' : '+ '}
                       {section.label}
                     </button>
                     {owned ? (
@@ -720,7 +720,7 @@ function UserForm({
           <button type="button" onClick={onClose} className="admin-btn admin-btn-ghost">
             Cancel
           </button>
-          <p className="text-[11px] text-ink-muted">New members receive a temporary password â€” share it securely.</p>
+          <p className="text-[11px] text-ink-muted">New members receive a temporary password — share it securely.</p>
         </div>
       </form>
     </section>

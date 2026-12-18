@@ -115,7 +115,7 @@ export function LabExplorer({ chapters, labels }: LabExplorerProps) {
               photo={chapter.photo}
               alt={chapter.name}
               hotspots={chapter.hotspots}
-              sizes="(max-width: 1024px) 100vw, 1px"
+              sizes="(max-width: 1023px) 100vw, 1px"
               labels={{ lookCloser: labels.lookCloser, hint: labels.hint, archival: labels.archival }}
             />
             <p className="mx-mono-label text-(--mx-accent)">

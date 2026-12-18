@@ -392,7 +392,7 @@ export function FilmArchive({ photos, albums, initialAlbum, initialView, initial
                   photo={item}
                   index={index}
                   edge={labels.edge}
-                  sizes="60vw"
+                  sizes="(min-width: 1024px) 28vw, (min-width: 640px) 45vw, 72vw"
                   label={frameLabel(index, item)}
                   unavailable={labels.unavailable}
                   priority={index < 2}
