@@ -12,7 +12,7 @@ import {
   getPublishedBlogPosts,
   getUpcomingEvents,
 } from '@/server/public/queries';
-import { getPublishedExperiments } from '@/server/public/experiments';
+import { getPublishedExperiments, isExperimentPublished } from '@/server/public/experiments';
 import { HomeHero } from '@/components/meridian/sections/home/home-hero';
 import { HomeShowcase } from '@/components/meridian/sections/home/home-showcase';
 import { HomeIntro } from '@/components/meridian/sections/home/home-intro';
@@ -49,7 +49,7 @@ export default async function HomePage({ params }: HomePageProps) {
   const locale: LocaleCode = rawLocale;
   const dict = getDictionary(locale);
 
-  const [settings, notices, upcoming, showcase, gallery, programmes, posts, experiments] = await Promise.all([
+  const [settings, notices, upcoming, showcase, gallery, programmes, posts, experiments, hasPendulum] = await Promise.all([
     getSiteSettings(),
     getActiveNotices(locale, 4),
     getUpcomingEvents(locale, 4),
@@ -58,6 +58,7 @@ export default async function HomePage({ params }: HomePageProps) {
     getFeaturedProgrammes(locale),
     getPublishedBlogPosts(locale, 4),
     getPublishedExperiments(locale, 3),
+    isExperimentPublished('simple-pendulum'),
   ]);
 
   // Editorial numbering runs in reading order; sections without content are skipped.
@@ -78,7 +79,7 @@ export default async function HomePage({ params }: HomePageProps) {
         <HomeShowcase locale={locale} dict={dict} showcase={showcase} index={next()} />
         <HomeIntro locale={locale} dict={dict} index={next()} />
         <HomeGlance locale={locale} dict={dict} index={next()} />
-        <HomeLabs locale={locale} dict={dict} index={next()} />
+        <HomeLabs locale={locale} dict={dict} index={next()} pendulumHref={hasPendulum ? `/${locale}/experiments/simple-pendulum` : null} />
         {experiments.length ? <HomeLabTeaser locale={locale} dict={dict} experiments={experiments} index={next()} /> : null}
         <HomeExperiences locale={locale} dict={dict} programmes={programmes} index={next()} />
         {upcoming.length ? (

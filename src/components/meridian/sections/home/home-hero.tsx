@@ -83,9 +83,9 @@ export function HomeHero({ locale, dict, nextEvent, latestNotice }: HomeHeroProp
                 <FlaskConical className="size-4" aria-hidden="true" />
                 {dict['mx.home.ctaLab']}
               </Link>
-              <Link href={`${p}/about`} className="inline-flex min-h-11 items-center gap-2 px-2 text-[0.9375rem] font-semibold text-(--mx-fg-2) underline decoration-(--mx-line-strong) underline-offset-4 hover:text-(--mx-fg)">
+              <a href="#home-intro" className="inline-flex min-h-11 items-center gap-2 px-2 text-[0.9375rem] font-semibold text-(--mx-fg-2) underline decoration-(--mx-line-strong) underline-offset-4 hover:text-(--mx-fg)">
                 {dict['mx.home.ctaCentre']}
-              </Link>
+              </a>
             </div>
             <p className="mx-enter mt-10 flex max-w-md items-start gap-3 text-[0.8125rem] leading-relaxed text-(--mx-fg-3)" style={delay(680)}>
               <Award className="mt-0.5 size-4 shrink-0 text-(--mx-amber)" aria-hidden="true" />

@@ -13,14 +13,15 @@ const LABS = [
 ] as const;
 
 /** The five laboratories (verified on the center's infrastructure page) as a pinned story. */
-export function HomeLabs({ locale, dict, index }: { locale: LocaleCode; dict: Dictionary; index: string }) {
+/** `pendulumHref`: the published pendulum experiment, if any — the physics chapter links to it. */
+export function HomeLabs({ locale, dict, index, pendulumHref }: { locale: LocaleCode; dict: Dictionary; index: string; pendulumHref?: string | null }) {
   const chapters: LabChapter[] = LABS.map(({ key, photo }) => ({
     key,
     photo,
     name: dict[`mx.story.labs.${key}`],
     question: dict[`mx.story.labs.${key}Q`],
     text: dict[`mx.story.labs.${key}Text`],
-    action: key === 'physics' ? { href: `/${locale}/infrastructure#pendulum-lab`, label: dict['mx.story.labs.try'] } : undefined,
+    action: key === 'physics' && pendulumHref ? { href: pendulumHref, label: dict['mx.story.labs.try'] } : undefined,
   }));
 
   return (

@@ -129,3 +129,8 @@ export async function getExperimentBySlug(slug: string, locale: LocaleCode) {
 }
 
 export type LabExperiment = NonNullable<Awaited<ReturnType<typeof getExperimentBySlug>>>;
+
+/** Whether a published experiment exists at this address (for links that must never 404). */
+export async function isExperimentPublished(slug: string): Promise<boolean> {
+  return (await db.experiment.count({ where: { slug, status: 'PUBLISHED' } })) > 0;
+}

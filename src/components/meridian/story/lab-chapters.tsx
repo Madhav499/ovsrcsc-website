@@ -131,7 +131,11 @@ export function LabChapters({ chapters, labels, allHref }: LabChaptersProps) {
             {chapter.action ? (
               <a href={chapter.action.href} className="mx-link mt-6 self-start">
                 {chapter.action.label}
-                <ArrowDown className="mx-btn-icon" aria-hidden="true" />
+                {chapter.action.href.startsWith('#') ? (
+                  <ArrowDown className="mx-btn-icon" aria-hidden="true" />
+                ) : (
+                  <ArrowRight className="mx-btn-icon" aria-hidden="true" />
+                )}
               </a>
             ) : null}
             {index === chapters.length - 1 ? (
