@@ -107,7 +107,7 @@ export default async function ExperimentPage({ params }: PageProps) {
     ),
     safety: (
       <div className="lab-safety flex gap-4">
-        <ShieldAlert className="mt-1 size-5 shrink-0 text-[#eba98f]" aria-hidden="true" />
+        <ShieldAlert className="mt-1 size-5 shrink-0 text-(--mx-brass-ink)" aria-hidden="true" />
         <Prose text={text.safety} />
       </div>
     ),
@@ -144,7 +144,7 @@ export default async function ExperimentPage({ params }: PageProps) {
 
   return (
     <article data-subject={experiment.category.slug}>
-      <header data-mx-hero="dark" className="relative isolate overflow-hidden pt-(--mx-header-h)">
+      <header className="relative isolate overflow-hidden pt-(--mx-header-h)">
         <div aria-hidden="true" className="lab-grid pointer-events-none absolute inset-0 -z-10" />
         <LabBar
           locale={locale}

@@ -17,8 +17,7 @@ export function AuthShell({
   children: ReactNode;
 }) {
   return (
-    <section data-mx-hero="dark" className="mx-surface-dark relative isolate overflow-hidden">
-      <div aria-hidden="true" className="mx-atmosphere pointer-events-none absolute inset-0 -z-10" />
+    <section data-mx-hero="light" className="mx-surface-stone mx-grain relative isolate overflow-hidden">
       <OrbitMotif
         variant="rings"
         className="pointer-events-none absolute -left-40 top-1/2 -z-10 hidden w-[40rem] -translate-y-1/2 text-(--mx-ivory) opacity-30 md:block"

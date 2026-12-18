@@ -24,7 +24,7 @@ export function HomeLabTeaser({
   const p = `/${locale}`;
   const number = new Intl.NumberFormat(NUMBER_TAG[locale], { minimumIntegerDigits: 2 });
   return (
-    <section aria-labelledby="home-lab-title" className="mx-surface-dark mx-section relative isolate overflow-hidden">
+    <section aria-labelledby="home-lab-title" className="mx-surface-stone mx-section relative isolate overflow-hidden">
       <div aria-hidden="true" className="mx-gridlines pointer-events-none absolute inset-0 -z-10 opacity-40" />
       <div className="mx-container grid gap-12 lg:grid-cols-12 lg:gap-16">
         <div className="lg:col-span-5">

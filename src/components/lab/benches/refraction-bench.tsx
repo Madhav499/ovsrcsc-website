@@ -29,7 +29,7 @@ const H = 300;
 const O = { x: 200, y: 150 };
 const RAY = 135;
 /** Denser media are drawn darker, so the picture reads like the optics. */
-const TINT: Record<Medium, string> = { air: '#f4f7f8', water: '#d5e6ee', glass: '#c3d6df', diamond: '#a9c1cd' };
+const TINT: Record<Medium, string> = { air: '#f7f3ea', water: '#d8e3e1', glass: '#c5d4d2', diamond: '#aabfbe' };
 
 const rad = (deg: number) => (deg * Math.PI) / 180;
 

@@ -42,7 +42,7 @@ export function HomeVisit({
                 {dict['mx.home.visitCaption']}
               </figcaption>
             </figure>
-            <div className="mx-surface-dark relative isolate p-8 sm:p-12 lg:col-span-5 lg:p-14">
+            <div className="mx-surface-mineral relative isolate p-8 sm:p-12 lg:col-span-5 lg:p-14">
               <div aria-hidden="true" className="mx-atmosphere absolute inset-0 -z-10" />
               <p className="mx-eyebrow">
                 <span className="mx-eyebrow-index">{index}</span>

@@ -68,14 +68,14 @@ function drawFilm(width: number, index: number | null, edge: string): HTMLCanvas
   const H = canvas.height;
   const b = BORDER * PX;
   const grad = g.createLinearGradient(0, 0, 0, H);
-  grad.addColorStop(0, '#2b353e');
-  grad.addColorStop(0.5, '#222b33');
-  grad.addColorStop(1, '#1d252c');
+  grad.addColorStop(0, '#3d453f');
+  grad.addColorStop(0.5, '#343b36');
+  grad.addColorStop(1, '#2a302c');
   g.fillStyle = grad;
   g.fillRect(0, 0, W, H);
   // Unexposed window (shown for leader film and until the photo loads)
   const gx = (FRAME_GAP / 2) * PX;
-  g.fillStyle = index === null ? '#2f3a44' : '#33404b';
+  g.fillStyle = index === null ? '#40473f' : '#444c46';
   g.fillRect(gx, b, W - gx * 2, H - b * 2);
   // Edge print and frame numbers
   g.fillStyle = 'rgba(232, 238, 241, 0.86)';

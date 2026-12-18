@@ -1,25 +1,28 @@
 /* ==========================================================================
    SCIENCE LAB — the dedicated visual system of /[locale]/experiments
    --------------------------------------------------------------------------
-   Imported only by the experiments layout. A dark mineral laboratory: deep
-   blue-black bench, instrument grid, technical mono labels and one signal
-   colour per subject. It sets the MERIDIAN semantic variables too, so shared
-   components (buttons, breadcrumbs) adapt; benches sit on light "plates".
+   Imported only by the experiments layout. Earthy Institutional, staged as a
+   contemporary science exhibition: parchment walls, an instrument grid, ivory
+   specimen slips, technical mono labels and one restrained colour per
+   subject (all ≥4.5:1 as text). It sets the MERIDIAN semantic variables too,
+   so shared components adapt; benches sit on paper "plates" and the
+   oscilloscope is the one dark object — an instrument, not the room.
    ========================================================================== */
 
 @layer components {
   [data-site='meridian'] .lab {
-    --lab-bg: #10171d;
-    --lab-bg-2: #151e26;
-    --lab-panel: #19242d;
-    --lab-panel-2: #1f2c37;
-    --lab-line: rgb(168 197 210 / 0.14);
-    --lab-line-strong: rgb(168 197 210 / 0.32);
-    --lab-fg: #eef3f5;
-    --lab-fg-2: rgb(238 243 245 / 0.8);
-    --lab-fg-3: rgb(238 243 245 / 0.64);
-    --lab-signal: #a8c5d2;
+    --lab-bg: var(--mx-stone);
+    --lab-bg-2: var(--mx-ivory);
+    --lab-panel: var(--mx-paper);
+    --lab-panel-2: #efe7d8;
+    --lab-line: rgb(52 59 54 / 0.14);
+    --lab-line-strong: rgb(52 59 54 / 0.3);
+    --lab-fg: var(--mx-ink);
+    --lab-fg-2: var(--mx-ink-2);
+    --lab-fg-3: var(--mx-ink-3);
+    --lab-signal: var(--mx-mineral);
     --lab-subject: var(--lab-signal);
+    --lab-on-subject: var(--mx-ivory);
 
     --mx-bg: var(--lab-bg);
     --mx-fg: var(--lab-fg);
@@ -29,28 +32,28 @@
     --mx-line-strong: var(--lab-line-strong);
     --mx-accent: var(--lab-signal);
     --mx-focus: var(--lab-signal);
-    --mx-cta-bg: var(--lab-signal);
-    --mx-cta-fg: #10171d;
-    --mx-cta-hover: #eef3f5;
+    --mx-cta-bg: var(--mx-mineral);
+    --mx-cta-fg: var(--mx-ivory);
+    --mx-cta-hover: var(--mx-charcoal);
     background-color: var(--lab-bg);
     color: var(--lab-fg);
   }
 
-  /* One restrained signal colour per subject (all ≥ 7:1 on the bench). */
+  /* One restrained earthy colour per subject — each ≥4.8:1 as text on parchment. */
   [data-site='meridian'] [data-subject='physics'],
-  [data-site='meridian'] [data-subject='general-science'] { --lab-subject: #a8c5d2; }
-  [data-site='meridian'] [data-subject='chemistry'] { --lab-subject: #e2bd77; }
-  [data-site='meridian'] [data-subject='astronomy'] { --lab-subject: #bcb0ea; }
-  [data-site='meridian'] [data-subject='electronics'] { --lab-subject: #eba98f; }
-  [data-site='meridian'] [data-subject='mathematics'] { --lab-subject: #d5dee4; }
-  [data-site='meridian'] [data-subject='biology'] { --lab-subject: #a9cdc6; }
-  [data-site='meridian'] [data-subject='environmental-science'] { --lab-subject: #dcc9a3; }
+  [data-site='meridian'] [data-subject='general-science'] { --lab-subject: #405b60; }
+  [data-site='meridian'] [data-subject='chemistry'] { --lab-subject: #765720; }
+  [data-site='meridian'] [data-subject='astronomy'] { --lab-subject: #5a4f6b; }
+  [data-site='meridian'] [data-subject='electronics'] { --lab-subject: #85513a; }
+  [data-site='meridian'] [data-subject='mathematics'] { --lab-subject: #343b36; }
+  [data-site='meridian'] [data-subject='biology'] { --lab-subject: #4f615c; }
+  [data-site='meridian'] [data-subject='environmental-science'] { --lab-subject: #625c37; }
 
   /* Instrument grid that fades out toward the bottom of a section */
   [data-site='meridian'] .lab-grid {
     background-image:
-      linear-gradient(var(--lab-line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--lab-line) 1px, transparent 1px);
+      linear-gradient(rgb(64 91 96 / 0.09) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(64 91 96 / 0.09) 1px, transparent 1px);
     background-size: 48px 48px;
     background-position: -1px -1px;
     mask-image: linear-gradient(180deg, #000 0%, rgb(0 0 0 / 0.6) 55%, transparent 100%);
@@ -95,7 +98,7 @@
   [data-site='meridian'] .lab-chip[aria-pressed='true'] {
     background: var(--lab-subject);
     border-color: var(--lab-subject);
-    color: #10171d;
+    color: var(--lab-on-subject);
   }
   [data-site='meridian'] .lab-chip-count {
     font-size: 0.75rem;
@@ -108,7 +111,7 @@
     padding: 0.75rem 1rem 0.75rem 2.75rem;
     border: 1px solid var(--lab-line-strong);
     border-radius: var(--mx-radius-sm);
-    background: var(--lab-bg-2);
+    background: var(--lab-panel);
     color: var(--lab-fg);
     font-size: 1rem;
   }
@@ -122,7 +125,7 @@
   /* Lab sub-navigation (below the site header) */
   [data-site='meridian'] .lab-bar {
     border-bottom: 1px solid var(--lab-line);
-    background: rgb(16 23 29 / 0.92);
+    background: rgb(232 223 208 / 0.94);
     backdrop-filter: blur(8px);
   }
 
@@ -133,16 +136,18 @@
     flex-direction: column;
     height: 100%;
     border: 1px solid var(--lab-line);
-    border-top: 2px solid var(--lab-subject);
+    border-top: 3px solid var(--lab-subject);
     border-radius: var(--mx-radius-xs);
-    background: var(--lab-bg-2);
+    background: var(--lab-panel);
+    box-shadow: 0 1px 0 rgb(52 59 54 / 0.04);
     transition:
       border-color var(--mx-duration) var(--mx-ease-out),
       background-color var(--mx-duration) var(--mx-ease-out),
       transform var(--mx-duration) var(--mx-ease-out);
   }
   [data-site='meridian'] .lab-slip:hover {
-    background: var(--lab-panel);
+    background: var(--mx-paper);
+    box-shadow: var(--mx-shadow-md);
     border-color: var(--lab-line-strong);
     border-top-color: var(--lab-subject);
   }
@@ -167,21 +172,21 @@
     aspect-ratio: 1;
     border: 1px solid var(--lab-line-strong);
     border-radius: var(--mx-radius-lg);
-    background: radial-gradient(circle at 50% 45%, #17252f 0%, #0c1217 78%);
-    box-shadow: inset 0 0 0 6px #0b1015, inset 0 0 40px rgb(0 0 0 / 0.6);
+    background: radial-gradient(circle at 50% 45%, #3a433d 0%, #262c28 78%);
+    box-shadow: inset 0 0 0 6px #232824, inset 0 0 40px rgb(0 0 0 / 0.45), 0 18px 40px -24px rgb(52 59 54 / 0.5);
     overflow: hidden;
   }
-  [data-site='meridian'] .lab-scope-grid line { stroke: rgb(168 197 210 / 0.1); stroke-width: 1; }
-  [data-site='meridian'] .lab-scope-axis { stroke: rgb(168 197 210 / 0.28); stroke-width: 1; stroke-dasharray: 2 4; }
-  [data-site='meridian'] .lab-scope-trace { fill: none; stroke: #cfe6ef; stroke-width: 1.6; stroke-linejoin: round; }
-  [data-site='meridian'] .lab-scope-glow { fill: none; stroke: #a8c5d2; stroke-width: 7; opacity: 0.16; stroke-linejoin: round; }
+  [data-site='meridian'] .lab-scope-grid line { stroke: rgb(200 185 159 / 0.14); stroke-width: 1; }
+  [data-site='meridian'] .lab-scope-axis { stroke: rgb(200 185 159 / 0.35); stroke-width: 1; stroke-dasharray: 2 4; }
+  [data-site='meridian'] .lab-scope-trace { fill: none; stroke: #efe4d1; stroke-width: 1.6; stroke-linejoin: round; }
+  [data-site='meridian'] .lab-scope-glow { fill: none; stroke: #d9a98c; stroke-width: 7; opacity: 0.18; stroke-linejoin: round; }
   [data-site='meridian'] .lab-scope-readout {
     position: absolute;
     right: 0.9rem;
     bottom: 0.7rem;
     font-family: var(--mx-font-mono);
     font-size: 0.75rem;
-    color: var(--lab-signal);
+    color: #d9a98c;
   }
 
   /* Experiment write-up */
@@ -246,10 +251,10 @@
   }
 
   [data-site='meridian'] .lab-safety {
-    border: 1px solid rgb(235 169 143 / 0.45);
-    border-left: 3px solid #eba98f;
+    border: 1px solid rgb(180 124 93 / 0.45);
+    border-left: 3px solid var(--mx-brass);
     border-radius: var(--mx-radius-sm);
-    background: rgb(235 169 143 / 0.07);
+    background: rgb(180 124 93 / 0.08);
     padding: 1.1rem 1.25rem;
     max-width: 72ch;
   }
@@ -258,7 +263,7 @@
   [data-site='meridian'] .lab-bench {
     border: 1px solid var(--lab-line-strong);
     border-radius: var(--mx-radius-lg);
-    background: var(--lab-panel);
+    background: var(--mx-stone-deep);
     padding: clamp(0.5rem, 0.2rem + 1.2vw, 1rem);
   }
   [data-site='meridian'] .lab-bench-plate {

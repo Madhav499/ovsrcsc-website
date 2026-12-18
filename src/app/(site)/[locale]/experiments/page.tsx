@@ -62,7 +62,7 @@ export default async function ExperimentsPage({ params, searchParams }: PageProp
   return (
     <>
       {/* Intro: the bench is switched on */}
-      <section data-mx-hero="dark" aria-labelledby="lab-title" className="relative isolate overflow-hidden pt-(--mx-header-h)">
+      <section aria-labelledby="lab-title" className="relative isolate overflow-hidden pt-(--mx-header-h)">
         <div aria-hidden="true" className="lab-grid pointer-events-none absolute inset-0 -z-10" />
         <LabBar locale={locale} dict={dict} />
         <div className="mx-container grid gap-12 pb-16 pt-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-16 lg:pb-24 lg:pt-16">

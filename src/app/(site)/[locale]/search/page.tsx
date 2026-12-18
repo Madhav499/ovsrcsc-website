@@ -58,8 +58,7 @@ export default async function SearchPage({ params, searchParams }: SearchPagePro
 
   return (
     <>
-      <header data-mx-hero="dark" className="mx-surface-dark relative isolate overflow-hidden">
-        <div aria-hidden="true" className="mx-atmosphere pointer-events-none absolute inset-0 -z-10" />
+      <header data-mx-hero="light" className="mx-surface-stone mx-grain relative isolate overflow-hidden">
         <div aria-hidden="true" className="mx-gridlines pointer-events-none absolute inset-0 -z-10 opacity-40" />
         <div className="mx-container mx-hero-offset pb-14 sm:pb-20">
           <Breadcrumbs

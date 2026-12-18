@@ -32,26 +32,35 @@ serif headlines, instrument-style mono annotations, computed scientific figures,
 immersive moments (atom, laboratory walk, telescope, experiments). Never all-dark; no
 decoration without a reason.
 
-## Colour (approved palette, mineral blue — `src/styles/meridian/meridian.css`)
+## Colour — Earthy Institutional (official, Dec 2026)
 
-| Token | Hex | Role |
-|---|---|---|
-| `--mx-ivory` | #FAF8F2 | Primary reading surface |
-| `--mx-stone` | #F0E9DC | Warm editorial variation (heroes, registers) |
-| `--mx-mineral` | #263746 | Institution: primary CTA on light, links/accents, `mx-surface-mineral` |
-| `--mx-slate` | #526B7A | Secondary accent text (5.3:1 ivory, 4.65:1 stone), diagram lines |
-| `--mx-powder` | #A8C5D2 | Accent and CTA on dark (7.9:1 on ink); `--mx-powder-panel` #E3ECF0 for restrained panels |
-| `--mx-charcoal` (ink) | #222B33 | Text, immersive chapters (`mx-surface-dark`) |
-| `--mx-brass` | #B18A58 | Small heritage marks only: rules, diagram emphasis, the drawn thread |
+Philosophy: **70% institutional identity, 30% creative expression.** Warm, grounded and
+welcoming; never pure-white-dominant, never dark full-page, no neon/glow/glass, not green-heavy.
+Tokens live in `src/styles/meridian/meridian.css`; the legacy token *names* were kept so every
+component follows the new *values*.
 
-Never use powder or brass as text on light surfaces (1.7:1 and 3.0:1); brass text uses
-`--mx-brass-ink` (#7A5B32). Surfaces (`mx-surface-ivory|stone|white|powder|dark|mineral`) set
-the semantic variables (`--mx-fg*`, `--mx-line*`, `--mx-accent`, `--mx-mark`, `--mx-cta-*`); the
-primary button reads `--mx-cta-*` from the nearest surface (mineral on light, powder on dark).
-The retired heritage-green names (`--mx-green`, `--mx-sage`, `mx-surface-green`) and the first-pass
-names (`--mx-cyan`, `--mx-teal`, `--mx-amber`, `--mx-midnight`) are aliases onto this palette so
-nothing can render green; use the names above in new code. Status green was also retired:
-`--mx-success` is #2B5F7A. `.mx-grain` adds an inline SVG paper-noise layer.
+| Role | Token | Value | Notes |
+|---|---|---|---|
+| Main background | `--mx-ivory` | #F1EBDD natural ivory | primary reading surface |
+| Secondary surface | `--mx-stone` (= `--mx-parchment`) | #E8DFD0 warm parchment | heroes, menus, lab walls |
+| Elevated surface | `--mx-paper` | #F7F3EA | panels, forms (not pure white) |
+| Sunken / deep panel | `--mx-stone-deep` | #DCD1BE | |
+| Institutional primary | `--mx-mineral` (= `--mx-deep-mineral`) | #405B60 | CTAs, links, accents — 6.1:1 on ivory |
+| Institutional secondary text | `--mx-slate` | #51635F | 5.35:1 ivory, 4.8:1 parchment |
+| Accent (marks only) | `--mx-brass` (= `--mx-terracotta`) | #B47C5D | 2.95:1 — never text on light |
+| Accent text | `--mx-brass-ink` | #87533A | 5.3:1 ivory |
+| Accent on dark | `--mx-powder` (= weathered stone), `--mx-brass-light` | #C8B99F, #D9A98C | ≥5.5:1 on charcoal |
+| Lines / fills | `--mx-earth`, `--mx-sage`, `--mx-weathered` | #857665, #687C78, #C8B99F | decoration only (<4.5:1 as text) |
+| Text | `--mx-ink`, `--mx-ink-2`, `--mx-ink-3` | #343B36, #4A4B42, #625A4E | 9.7 / 7.4 / 5.7:1 on ivory |
+| Dark surface | `--mx-charcoal` | #343B36 natural charcoal | footer, film strip, oscilloscope only |
+| Status | `--mx-danger`, `--mx-warning`, `--mx-success` | #A23B2A, #87533A, #405B60 | with `-soft` fills |
+
+Surfaces: `mx-surface-ivory | white(paper) | stone(parchment) | mineral | dark | powder`. Deep
+mineral is used for at most one or two sections per page (programmes band, visit panel, about
+hero) so it reads as institutional, not green-heavy. Menus and utility heroes (search, error,
+password) are parchment. Science Lab: parchment exhibition walls, paper specimen slips, one earthy
+colour per subject (each ≥4.8:1 as text on parchment), the oscilloscope as the single dark
+instrument. Mineral-surface muted text is 86% ivory so it stays ≥4.5:1.
 
 ## Typography (self-hosted — `src/lib/meridian-fonts.ts`, files in `src/assets/fonts`, SIL OFL)
 

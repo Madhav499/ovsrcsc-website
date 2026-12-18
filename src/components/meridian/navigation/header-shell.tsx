@@ -450,9 +450,9 @@ function SearchDialog({
         if (event.target === event.currentTarget) onClose();
       }}
       aria-label={labels.searchLabel}
-      className="mx-dialog mx-surface-dark mt-0 w-full max-w-none bg-transparent p-0"
+      className="mx-dialog mx-surface-stone mt-0 w-full max-w-none bg-transparent p-0"
     >
-      <div className="mx-surface-dark border-b border-(--mx-line) shadow-[0_30px_80px_-30px_rgb(0_0_0/0.6)]">
+      <div className="mx-surface-stone border-b border-(--mx-line) shadow-[0_30px_80px_-30px_rgb(52_59_54/0.45)]">
         <div className="mx-container py-6 sm:py-10">
           <div className="flex items-center justify-between gap-4">
             <label htmlFor={inputId} className="mx-eyebrow">
@@ -521,9 +521,8 @@ function MobileMenu({
       ref={ref}
       onClose={onClose}
       aria-label={labels.menu}
-      className="mx-dialog mx-surface-dark m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto p-0"
+      className="mx-dialog mx-surface-stone m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto p-0"
     >
-      <div aria-hidden="true" className="mx-atmosphere pointer-events-none fixed inset-0" />
       <div className="relative flex min-h-full flex-col">
         <div className="mx-container flex h-(--mx-header-h) shrink-0 items-center justify-between gap-4">
           <Logo

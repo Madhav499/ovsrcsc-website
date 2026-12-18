@@ -2,7 +2,7 @@
 export default function SearchLoading() {
   return (
     <>
-      <div data-mx-hero="dark" className="mx-surface-dark">
+      <div data-mx-hero="light" className="mx-surface-stone">
         <div className="mx-container mx-hero-offset pb-20">
           <div className="mx-skeleton h-4 w-40" />
           <div className="mx-skeleton mt-14 h-14 w-72 max-w-full" />

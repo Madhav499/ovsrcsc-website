@@ -14,9 +14,7 @@ export function StatusPanel({
   actions: ReactNode;
 }) {
   return (
-    <section data-mx-hero="dark" className="mx-surface-dark relative isolate overflow-hidden">
-      <div aria-hidden="true" className="mx-atmosphere pointer-events-none absolute inset-0 -z-10" />
-      <div aria-hidden="true" className="mx-starfield pointer-events-none absolute inset-0 -z-10 opacity-70" />
+    <section data-mx-hero="light" className="mx-surface-stone mx-grain relative isolate overflow-hidden">
       <OrbitMotif
         variant="atom"
         className="pointer-events-none absolute -right-24 top-1/2 -z-10 w-[30rem] -translate-y-1/2 text-(--mx-ivory) opacity-40 sm:w-[44rem] lg:right-0"
