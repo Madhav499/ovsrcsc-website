@@ -958,6 +958,14 @@ export const en = {
   "lab.bench.ohm.battery": "Battery",
   "lab.bench.ohm.resistor": "Resistor",
   "lab.bench.ohm.ammeter": "Ammeter",
+  "reel.region": "Photographs of activities at the centre",
+  "reel.prev": "Previous photograph",
+  "reel.next": "Next photograph",
+  "reel.pause": "Pause the photographs",
+  "reel.play": "Play the photographs",
+  "reel.show": "Show photograph",
+  "reel.of": "of",
+  "reel.openAlbum": "See this photograph in the gallery",
 } as const;
 
 export type Dictionary = Record<keyof typeof en, string>;

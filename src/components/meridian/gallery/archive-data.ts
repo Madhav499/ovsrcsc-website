@@ -55,7 +55,7 @@ export async function getArchive(locale: LocaleCode) {
  * translation state). English, or anything not yet translated, falls back to
  * the CMS text. Stale translations stay in use until regenerated.
  */
-async function translatedCaptions(albumIds: string[], locale: LocaleCode) {
+export async function translatedCaptions(albumIds: string[], locale: LocaleCode) {
   const map = new Map<string, { caption: string | null; alt: string | null }>();
   if (locale === 'en' || albumIds.length === 0) return map;
   const states = await db.translationState.findMany({

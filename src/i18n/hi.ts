@@ -956,4 +956,12 @@ export const hi: Dictionary = {
   "lab.bench.ohm.battery": "बैटरी",
   "lab.bench.ohm.resistor": "प्रतिरोधक",
   "lab.bench.ohm.ammeter": "अमीटर",
+  "reel.region": "केंद्र की गतिविधियों की तस्वीरें",
+  "reel.prev": "पिछली तस्वीर",
+  "reel.next": "अगली तस्वीर",
+  "reel.pause": "तस्वीरें रोकें",
+  "reel.play": "तस्वीरें चलाएँ",
+  "reel.show": "तस्वीर दिखाएँ",
+  "reel.of": "में से",
+  "reel.openAlbum": "यह तस्वीर गैलरी में देखें",
 };

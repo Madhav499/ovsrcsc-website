@@ -956,4 +956,12 @@ export const gu: Dictionary = {
   "lab.bench.ohm.battery": "બેટરી",
   "lab.bench.ohm.resistor": "અવરોધક",
   "lab.bench.ohm.ammeter": "એમીટર",
+  "reel.region": "કેન્દ્રની પ્રવૃત્તિઓની તસવીરો",
+  "reel.prev": "અગાઉની તસવીર",
+  "reel.next": "આગળની તસવીર",
+  "reel.pause": "તસવીરો થોભાવો",
+  "reel.play": "તસવીરો ચલાવો",
+  "reel.show": "તસવીર બતાવો",
+  "reel.of": "માંથી",
+  "reel.openAlbum": "આ તસવીર ગેલેરીમાં જુઓ",
 };

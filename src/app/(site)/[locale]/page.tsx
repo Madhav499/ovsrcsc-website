@@ -8,20 +8,18 @@ import { getFeaturedProgrammes } from '@/server/services/pages';
 import {
   getActiveNotices,
   getActivityShowcase,
-  getGalleryHighlights,
   getPublishedBlogPosts,
   getUpcomingEvents,
 } from '@/server/public/queries';
 import { getPublishedExperiments, isExperimentPublished } from '@/server/public/experiments';
-import { HomeHero } from '@/components/meridian/sections/home/home-hero';
+import { getHomeReel } from '@/server/public/reel';
+import { HomeOpening } from '@/components/meridian/sections/home/home-opening';
 import { HomeShowcase } from '@/components/meridian/sections/home/home-showcase';
 import { HomeIntro } from '@/components/meridian/sections/home/home-intro';
 import { HomeGlance } from '@/components/meridian/sections/home/home-glance';
 import { HomeExperiences } from '@/components/meridian/sections/home/home-experiences';
 import { HomeEvents } from '@/components/meridian/sections/home/home-events';
-import { HomeDiscovery } from '@/components/meridian/sections/home/home-discovery';
 import { HomeInsights } from '@/components/meridian/sections/home/home-insights';
-import { HomeGallery } from '@/components/meridian/sections/home/home-gallery';
 import { HomeNotices } from '@/components/meridian/sections/home/home-notices';
 import { HomeVisit } from '@/components/meridian/sections/home/home-visit';
 import { HomeLabs } from '@/components/meridian/sections/home/home-labs';
@@ -49,12 +47,12 @@ export default async function HomePage({ params }: HomePageProps) {
   const locale: LocaleCode = rawLocale;
   const dict = getDictionary(locale);
 
-  const [settings, notices, upcoming, showcase, gallery, programmes, posts, experiments, hasPendulum] = await Promise.all([
+  const [settings, notices, upcoming, showcase, reel, programmes, posts, experiments, hasPendulum] = await Promise.all([
     getSiteSettings(),
     getActiveNotices(locale, 4),
     getUpcomingEvents(locale, 4),
     getActivityShowcase(locale, 4),
-    getGalleryHighlights(7),
+    getHomeReel(locale, 12),
     getFeaturedProgrammes(locale),
     getPublishedBlogPosts(locale, 4),
     getPublishedExperiments(locale, 3),
@@ -66,17 +64,16 @@ export default async function HomePage({ params }: HomePageProps) {
   const next = () => String((count += 1)).padStart(2, '0');
 
   /*
-   * Visitor-first order: what the centre is → what has just happened there →
-   * who it is and what it offers (facilities, the Science Lab, programmes) →
-   * what is coming up → the archive → how to visit. The pendulum and noon-Sun
-   * experiments now live in the Science Lab (/experiments).
+   * Institution first: the opening pairs who the centre is with a reel of real
+   * activity photographs (no separate full-screen hero). Then its purpose and
+   * history, laboratories, the Science Lab, programmes, what is coming up,
+   * previous activities, and how to visit.
    */
   return (
     <>
       <ScrollProgress />
-      <HomeHero locale={locale} dict={dict} nextEvent={upcoming[0] ?? null} latestNotice={notices[0] ?? null} />
+      <HomeOpening locale={locale} dict={dict} slides={reel} />
       <JournalThread>
-        <HomeShowcase locale={locale} dict={dict} showcase={showcase} index={next()} />
         <HomeIntro locale={locale} dict={dict} index={next()} />
         <HomeGlance locale={locale} dict={dict} index={next()} />
         <HomeLabs locale={locale} dict={dict} index={next()} pendulumHref={hasPendulum ? `/${locale}/experiments/simple-pendulum` : null} />
@@ -91,9 +88,8 @@ export default async function HomePage({ params }: HomePageProps) {
             index={next()}
           />
         ) : null}
-        <HomeDiscovery locale={locale} dict={dict} index={next()} />
+        <HomeShowcase locale={locale} dict={dict} showcase={showcase} index={next()} />
         {posts.length ? <HomeInsights locale={locale} dict={dict} posts={posts} index={next()} /> : null}
-        {gallery.length ? <HomeGallery locale={locale} dict={dict} items={gallery} index={next()} /> : null}
         <HomeNotices locale={locale} dict={dict} notices={notices} index={next()} />
         <HomeVisit locale={locale} dict={dict} settings={settings} index={next()} />
       </JournalThread>

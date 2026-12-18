@@ -71,3 +71,16 @@ contrast item was a mid-animation false positive and does not reproduce once ani
   the four starter experiments **published** (seeded with `--publish` for testing).
 - Real event content and experiment photographs must come from the institution.
 - Lighthouse mobile scores vary ±5 between runs on this machine.
+
+## Addendum — photograph-led opening (2026-12-18)
+
+| Check | Result |
+|---|---|
+| Photographs in the first viewport | Yes at 320–1440 px (reel top 120 px at 1440; photo centre 499 px at 390×844) |
+| Reel interaction test (Playwright, 20 checks) | **20/20**: autoplay ~7 s; hover, focus and Pause stop it; prev/next; loop both ways; hand-picked photo held; ArrowLeft/Right; mouse drag; touch swipe (CDP touch events); links open the right event / gallery photo; 44 px controls; reduced motion = no autoplay with Play offered |
+| Layout shift while photos change | 0.0000 (first version measured 0.027 from resizing frames — redesigned to transform-only) |
+| Event data | With temporary local events: featured event leads with its real category, date and summary; draft never shown; variety cap applied. Temporary records deleted. |
+| Responsive matrix | 6 routes × 9 widths (320–1440): 54/54 no overflow, no console errors, no failed requests |
+| axe WCAG A/AA | `/en`, `/gu`, `/hi` at 390 and 1280: 0 violations |
+| Lighthouse `/en` (2 runs) | Desktop 99/99 (was 94–97), mobile 81–83 (was 77–80), TBT 10–30 ms mobile (was 220–280), CLS 0; LCP element is the first activity photograph (mobile 4.4–4.8 s, desktop 1.0 s) |
+| Build / tests | Production build OK; 51 unit tests; typecheck and lint clean (1 old warning) |
